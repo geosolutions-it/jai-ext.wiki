@@ -1,0 +1,1 @@
+This new implementation starts because the other cache created behaves quite slower than the default Sun tile cache. In this work will be used a ConcurrentLinkedHashMap that gives the possibility to check the current memory usage every time is needed for providing a continue memory control on the cache.
