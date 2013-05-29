@@ -9,16 +9,16 @@ WIth this improvement multiple writing thread can access to the cache in the sam
 
 The CachedTileImpl.java is used by the ConcurrentTileCache for storing or retrieving the tile data information and updating the tile status for the observers. The tile key is calculated from the tile indices and from the reference.   
 
-For testing the  2 caches you should set this parameters(or use the default):
+For testing the  various caches you should set this parameters(or use the default):
 
-* **concurrentOrDefault**: a boolean that permits to choose which cache you want to use. True means that ConcurrentTileCache is used. Default value is True.
+* **cacheUsed**: an Integer that permits to choose which cache you want to use. 0 means that SunTileCache is used. 1 means that ConcurrentTileCache is used. 2 means that ConcurrentLinkedCache is used.  Default value is 2.
 *  **concurrencyLevel**: if you are using the ConcurrentTileCache you have to set the concurrency level of the cache. This parameter change the internal partition of the cache. It must be > 0. Default value is 4.
 *  **memoryCacheCapacity**: this parameter set the cache maximum memory capacity. It must be > 0. Default value is 128 Mb.
 *  **syntheticImage**: this boolean permits to choose if you want to use a synthetic image or not. By default the test uses a synthetic image.
 * **diagnosticEnabled**: this boolean set the cache diagnostic to save statistics about the cache work.
 *  **path**: this last parameter is used if the **syntheticImage** boolean is false and indicates the real image path to use.
 
-The test file starts his work setting the new tile cache and its concurrency level, if **concurrentOrDefault** is true, or leaving the default cache. Then it sets the memory capacity of the cache and his parallelism(for the inner tile scheduler). After this, it creates a new thread pool for executing the multiple requests to the cache. For using a bigger image, 2 scaling operation are then performed to the initial image. At this point the test enters in a cycle that doubles the number of working threads for every iteration. If the cycle is in the first iteration, a starting thread performs 1000 requests to the cache for improving hotspot code compilation. After that, the test starts creating the threads and waits them finishing their work in every cycle. At the end of the single cycle the througput is calculated as _total requests executed/sum of all the thread computation time_. All the throughput results are stored in a double array and then printed to screen.
+The test file starts his work setting the new tile cache and its concurrency level, if **cacheUsed** is not 0, or leaving the default cache. Then it sets the memory capacity of the cache and his parallelism(for the inner tile scheduler). After this, it creates a new thread pool for executing the multiple requests to the cache. For using a bigger image, 2 scaling operation are then performed to the initial image. At this point the test enters in a cycle that doubles the number of working threads for every iteration. If the cycle is in the first iteration, a starting thread performs 1000 requests to the cache for improving hotspot code compilation. After that, the test starts creating the threads and waits them finishing their work in every cycle. At the end of the single cycle the througput is calculated as _total requests executed/sum of all the thread computation time_. All the throughput results are stored in a double array and then printed to screen.
 
 The total request number changes with the number of threads in this way:
 
