@@ -4,9 +4,10 @@ In this work will be used a ConcurrentLinkedHashMap that gives the possibility t
 
 This new Cache must be thread-safe for being used, so every changes to the cache-state must be atomic. The cache state is composed by some fields:
 * the **Cache** itself, which contains the tile to be requested.
-* the **memory capacity of the cache**, that should be initialized before using the cache, but can be changed during the runtime.
-* the **memory threshold of the cache** , that indicates the amount of memory to use(later could be removed).
-* the **diagnostic** mode:enabled or disabled.
+* the **memory capacity of the cache**, that should be initialized before using the cache, but can be changed during the runtime. (default = 16MB)
+* the **memory threshold of the cache** , that indicates the amount of memory to use. (default = 0.75F)
+* the **diagnostic** mode:enabled or disabled. (default=disabled)
+* the **concurrency level** of the map. (default=16)
 * the **current memory usage** of the cache.
 * the **tile count**, that indicates the total number of tile present in the cache.
 * the **number of cache hits**.
@@ -15,7 +16,7 @@ This new Cache must be thread-safe for being used, so every changes to the cache
 
 The Cache field has an internal thread-safety provided by the ConcurrentHashMap inside the ConcurrentLinkedHashMap, which is already thread-safe. This map can be accessed by multiple readers simultaneously and by a limited number of writers for improve scalability. Of course it is not enough, because the thread safety should be global. For this purpose some other improvements are made. 
 
-The memory capacity, the memory threshold, and the diagnostic mode are set at the cache initialization. If the user needs to change one of them can do it in a thread-safe manner because the related "Set" method are surrounded with a "synchronized" block. When this operation happens, the cache is flushed and re-built.
+The memory capacity, the memory threshold, the diagnostic mode and the concurrency level are set at the cache initialization. If the user needs to change one of them can do it in a thread-safe manner because the related "Set" method are surrounded with a "synchronized" block. When this operation happens, the cache is flushed and re-built. It is worth to point out that the maximum memory capacity is never totally used because the cache starts to evict entries when riches the value _maximum memory capacity * memory threshold_ until the memory currently used came back to that value.
 
 The memory usage during the cache lifecycle is encapsulated inside the ConcurrentLinkedHashMap, so this variable must not be updated during every write operation. For retrieving this information the user should only call the weightedSize() method. 
 
@@ -34,6 +35,7 @@ This cache implementation has various methods imported by the TileCache and the 
 * **Enable/disable** diagnostics; 
 * **Set/Get** memory capacity;
 * **Set/Get** memory threshold;
+* **Set/Get** concurrency level;
 * **Get** Hit/MissCount (only in diagnostic mode);
 * **Get** memoryUsed;
 * **Get** tile count;
