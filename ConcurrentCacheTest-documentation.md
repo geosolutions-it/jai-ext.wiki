@@ -2,7 +2,7 @@ The concurrent-tile-cache project is in the "nicola" branch. The project consist
 
 * **ConcurrentTileCache.java** which contains a new java TileCache implementation using the features of Google Guava Cache. (See this link about [google guava cache](https://code.google.com/p/guava-libraries/wiki/CachesExplained))
 * **CachedTileImpl.java** which contains a different implementation(from Sun default implementation) of the java interface CachedTile, used by the above cache.
-* **ConcurrentLinkedCache.java** which contains a different TileCache implementations using the features of the ConcurrentLinkedHashMap
+* **ConcurrentLinkedCache.java** which contains a different TileCache implementations using the features of the [ConcurrentLinkedHashMap](https://code.google.com/p/concurrentlinkedhashmap/)
 * **ConcurrentCacheTest.java** which executes 10 consecutive test using both the default (Sun implementation) or the new cache. At the end of the test,the throughput is shown for every test.
 
 In ConcurrentTileCache.java the cache is splitted in segments whose number could be defined by the user.
