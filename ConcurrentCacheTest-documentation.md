@@ -17,6 +17,7 @@ ConcurrentLinkedCache.java is well described in the wiki-page: [ConcurrentLinked
 
 ConcurrentCache.java and ConcurrentNonBlockingCache.java are similar to the above TileCache implementations because all the operations are calculated in the same manner. The main difference is that there is no more a builder that creates the map with various settings but only a simple call to the map constructor with a default size(no memory capacity, threshold and concurrency level are set). Another difference is the lack of the memory usage control. This choice has been made for testing a cache behaviour without direct or indirect memory-control. The differences between ConcurrentCache.java and ConcurrentNonBlockingCache.java is only in the map used.   
 
+CacheCoberturaTest permits to test only a single type of TileCache defined by the cacheUsed value.
 
 For testing the  various caches you should set this parameters(or use the default):
 
