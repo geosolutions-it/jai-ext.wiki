@@ -17,6 +17,7 @@ For testing the  various caches you should set this parameters(or use the defaul
 * **cacheUsed**: an Integer that permits to choose which cache you want to use. 0 means that SunTileCache is used. 1 means that ConcurrentTileCache is used. 2 means that ConcurrentLinkedCache is used.  Default value is 2.
 *  **concurrencyLevel**: if you are using the ConcurrentTileCache you have to set the concurrency level of the cache. This parameter change the internal partition of the cache. It must be > 0. Default value is 4.
 *  **memoryCacheCapacity**: this parameter set the cache maximum memory capacity. It must be > 0. Default value is 128 Mb.
+*  **multipleOp**: this boolean allows to have multiple tiles requests on the image per thread. Default value is false. For now, it slows the test so should not be set to true.  
 *  **syntheticImage**: this boolean permits to choose if you want to use a synthetic image or not. By default the test uses a synthetic image.
 * **diagnosticEnabled**: this boolean set the cache diagnostic to save statistics about the cache work.
 *  **path**: this last parameter is used if the **syntheticImage** boolean is false and indicates the real image path to use.
