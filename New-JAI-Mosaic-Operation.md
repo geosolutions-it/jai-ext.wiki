@@ -1,1 +1,1 @@
-In this page will be described the a modified implementation of the JAI Mosaic Operation that supports noData values and does not use threshold values.
+In this page will be described the a modified implementation of the JAI Mosaic Operation that supports noData values and does not use threshold values. 
