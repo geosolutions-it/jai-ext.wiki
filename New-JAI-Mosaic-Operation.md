@@ -40,6 +40,8 @@ d[x][y]=numerator/denominator;
 //
 ```
 
+The class described below are in the _it.geosolutions.opimage_ package.
+
 The new Mosaic OpImage class extends the OpImage abstract class and overrides his methods:
 
 * the **OpImage Constructor**: this method makes some controls on the input data and then initialize the state variables.
@@ -56,6 +58,45 @@ The **computeTile** method is fundamental to override because it is the only way
 **ComputeRect** is a private method that takes in input the raster bean array, the destination raster and a rectangle containing the destination bounds. If the source image number is lower than 1, the computeRect method returns the destination raster filled with destination no data values. Otherwise it finds the best compatible formatTagID for creating a rasterAccessor for any source raster and even for the destination raster. The source rasterAccessors are saved into another java bean(called rasterBeanAccessor) array with the related informations(ROI, alpha channel, source no data) and passed to the **computeRectType** method which saves the results of the mosaic operation in the destination rasterAccessor that will copy the mosaic data in the related raster.  
 
 **ComputeRectType** is the real place where the mosaic operation is performed. This method can be divided in 2 phases: initialization and calculation. In the first one, all the data array are created for every data type, for all the bands and for every source. From the rasterAccessors it is possible to retrieve the line offset and stride, pixel offset and stride and the band offsets. This data are important for iterating across the image pixels. After having set all this parameters, the method select the weight type used. This parameter is important because it changes the way the source data are taken. It can be one of this types: _WEIGHT_TYPE_ALPHA_ which checks the alpha channel value of that pixel; _WEIGHT_TYPE_ROI_ which check if the pixel is inside the ROI; _WEIGHT_TYPE_NO_DATA_ which simply checks whether the pixel value is contained in the no data Range. In the second phase this method iterates over every pixel of all the bands and sources and calculates the mosaic of the source images pixel in the same (x,y) location. The first operation to do is to extract the pixel data from the tile and check if it is a no Data. If this condition is verified, the above source pixel is not considered in the mosaic operation and the method continues with the pixel of the following sources(in the same location). If the previous condition is not verified, the pixel data is evaluated following the weight type selected before for that image. The value that passes the evaluation is set as the destination pixel value and the method jumps to the another pixel of the first source in a different location, otherwise it simply select the pixel value of the following source but in the same location. If no pixel passes the evaluation, then the destination pixel value takes the destination no data value. The workflow described above descripts only the mosaic operation in the OVERLAY mode. In the BLEND mode every pixel source in the same location are evaluated in the same way but for every pixel(it doesn't jump to a new location if the evaluation is not passed) is assigned a weigth value and the destination value is calculated as a weighted sum of the source pixel(See the code above).
+
+
+The **MosaicNoDataOpImage.java** class contains all the operation described but is not the only one class requested for the mosaic operation. Other classes are:
+
+* **ImageMosaicBean.java**
+* **MosaicNoDataDescriptor.java**
+* **MosaicNoDataRIF.java**
+
+The first class is a java Bean used for setting and getting all the image informations.
+
+The second class is an extension of the **OperationDescriptorImpl.java** class containing the information about the MosaicNoDataOpImage, like the default values, class names and resources. The **validate parameter** method is used for checking if the input parameter are correct for the operation. The **isRenderable** method informs that the image does not support the renderable mode.
+
+The last class is an implementation of the **RenderedImageFactory** interface and is used for giving the possibility to create the mosaic RenderedImage by giving an input parameterBlock and calling the JAI.create method. This last operation requests that the Mosaic operation is registered to a new registryFile.jai inside the project with a univoke name.
+
+
+In the package _it.geosolutions.test_ there are two test class:
+
+* **MosaicTestImage.java**
+* **MosaicNoDataTest.java**
+ 
+The first class simply performs the old mosaic operation between two images with different values and show them.
+
+The second class executes many tests on the new MosaicNoDataOpImage class. This test consist in a mosaic of 2 or 3 images with different kind of values.
+
+For 2 images: 
+* image 1 with no data and image 2 with no data.
+* image 1 with no data and image 2 with valid data.
+* image 1 with valid data and image 2 with valid data.
+* image 1 with no data and image 2 with ROI and valid data.
+* image 1 with valid data and image 2 with ROI and valid data.
+* image 1 with no data and image 2 with Alpha channel and valid data.
+* image 1 with valid data and image 2 with Alpha channel and valid data.
+
+Fo3 images:
+
+* image 1 with no data, image 2 with ROI and valid data, image3 with Alpha channel and valid data.
+* image 1 with valid data, image 2 with valid data, image3 with valid data but no data Range selected.
+
+This test are executed for images with 1 and 3 bands and for data type: Byte, Short, Ushort, Integer, Float, Double.
 
 
 
