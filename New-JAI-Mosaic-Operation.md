@@ -80,7 +80,7 @@ In the package _it.geosolutions.test_ there are two test class:
  
 The first class simply performs the old mosaic operation between two images with different values and show them.
 
-The second class executes many tests on the new MosaicNoDataOpImage class. This test consist in a mosaic of 2 or 3 images with different kind of values.
+The second class executes many tests on the new MosaicNoDataOpImage class. This test consist in a mosaic of 2 or 3 images with different kind of values. The Mosaic type used is OVERLAY.
 
 For 2 images: 
 * image 1 with no data and image 2 with no data.
@@ -91,14 +91,12 @@ For 2 images:
 * image 1 with no data and image 2 with Alpha channel and valid data.
 * image 1 with valid data and image 2 with Alpha channel and valid data.
 
-Fo3 images:
+For 3 images:
 
 * image 1 with no data, image 2 with ROI and valid data, image3 with Alpha channel and valid data.
 * image 1 with valid data, image 2 with valid data, image3 with valid data but no data Range selected.
 
-This test are executed for images with 1 and 3 bands and for data type: Byte, Short, Ushort, Integer, Float, Double.
-
-
+This test are executed for images with 1 and 3 bands and for data type: Byte, Short, Ushort, Integer, Float, Double. For the BLEND Mosaic type some tests have been performed with 3 images: the first with no data, the second with a ROI and the third with an alpha channel.
 
 
 
