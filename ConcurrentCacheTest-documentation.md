@@ -13,7 +13,7 @@ WIth this improvement multiple writing thread can access to the cache in the sam
 
 The CachedTileImpl.java is used by the ConcurrentTileCache for storing or retrieving the tile data information and updating the tile status for the observers. The tile key is calculated from the tile indices and from the reference.   
 
-ConcurrentLinkedCache.java is well described in the wiki-page: [ConcurrentLinkedCache](https://github.com/n-lagomarsini/jai-ext/wiki/ConcurrentLinkedCache-implementation)
+ConcurrentLinkedCache.java is well described in the wiki-page: [**ConcurrentLinkedCache**](https://github.com/n-lagomarsini/jai-ext/wiki/ConcurrentLinkedCache-implementation)
 
 ConcurrentCache.java and ConcurrentNonBlockingCache.java are similar to the above TileCache implementations because all the operations are calculated in the same manner. The main difference is that there is no more a builder that creates the map with various settings but only a simple call to the map constructor with a default size(no memory capacity, threshold and concurrency level are set). Another difference is the lack of the memory usage control. This choice has been made for testing a cache behaviour without direct or indirect memory-control. The differences between ConcurrentCache.java and ConcurrentNonBlockingCache.java is only in the map used.   
 
