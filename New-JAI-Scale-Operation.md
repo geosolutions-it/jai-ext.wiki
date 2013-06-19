@@ -1,0 +1,1 @@
+This JAI scale implementation supports ROI and no data values in the source image. 
