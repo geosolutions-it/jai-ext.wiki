@@ -26,7 +26,7 @@ The first class is the most important between them because it executes the scale
 
 The other 2 classes are only used at the ScaleNoDataOpImage instantiation time: the descriptor is used for packing all the input parameters inside a parameterBlock and calling the _JAI.create("ScaleNoData")_ method.  When this method is called, the JAI api searches for the RenderedImageFactory associated with the "ScaleNoData" operation and then finds the ScaleNoDataCRIF class, which sequentially calls the ScaleNoDataOpImage and then the scale operation could be done.
 
-For translation operations of a limited interval and without ROI, the ScaleCRIF class calls the **TranslateOpImage.java** class that performs this operation in a faster way by simply calling the tile.createTranslatedChild(tileXindex,tileYindex).
+For translation operations on a interval and without ROI, the ScaleCRIF class calls the **TranslateOpImage.java** class that performs this operation in a faster way by simply calling the tile.createTranslatedChild(tileXindex,tileYindex).
 
 The tests that checks the functionality of the described classes are this:
 
