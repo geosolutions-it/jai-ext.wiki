@@ -1,4 +1,4 @@
-The concurrent-tile-cache project is in the "nicola" branch. The project consists of 3 files:
+The concurrent-tile-cache project is in the "nicola" branch. The project consists of various files:
 
 * **ConcurrentTileCache.java** which contains a new java TileCache implementation using the features of Google Guava Cache. (See this link about [google guava cache](https://code.google.com/p/guava-libraries/wiki/CachesExplained))
 * **CachedTileImpl.java** which contains a different implementation(from Sun default implementation) of the java interface CachedTile, used by the above cache.
