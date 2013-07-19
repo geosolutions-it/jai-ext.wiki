@@ -6,15 +6,7 @@ WORKFLOW:
 * creation of new interpolators of type Nearest-Neighbor, Bilinear and Bicubic supporting ROI and no data values. This interpolator simplifies the interpolation used in the scale operation by calling the interpolate() method. ROI and no data support are added for handling these special cases. 
 * creation of various JUnit test-file for checking all the functionality of the JAI scale operation modified using the new interpolator. This test-file tries all the interpolation type for an image and then check if the operation has been done in the correct way.
 * development of a new JAI scale OpImage class to test with the previous test-file, the related Descriptor and RenderedImageFactory. This classes substitute the various JAI scale classes with different interpolation types with only one class that can use all of them by simply changing the interpolator used.
- 
 
-This variant of the JAI scale operation supports the ROI and No Data with the help of the 3 new interpolators used:
-
-* **InterpolatorNearestNew.java** for Nearest-Neighbor interpolation.
-* **InterpolatorBilinearNew.java** for Bilinear interpolation.
-* **InterpolatorBicubicNew.java** for Bicubic or Bicubic2 interpolation
-
-All of them are extension of the abstract class **Interpolation.java** and perform the 3 types of interpolations described above, but these 3 interpolators also gives the possibility to set a ROI or a No Data Range and then every interpolator will take in account the presence of them inside the calculations. These interpolators support every type of data, so they can be used with any kind of image, even for binary images.
 
 The class used by the new scale operations are:
 
