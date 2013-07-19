@@ -15,13 +15,7 @@ This new version of the Affine operation uses 3 classes:
 * **AffineNoDataDescriptor.java** : this class describes the parameters used for executing an affine operation on the selected image and provides an efficient method for calling the AffineNoDataOpImage on it.
 * **AffineNoDataCRIF.java** : this class is a ContextualRenderedImageFactory which is used by the JAI api when the method JAI.create("AffineNoData") is called. 
 
-In addition to these 3 classes, should be considered the partial modification of the JAI AffineOpImage for handling inout ROI data.
+In addition to these 3 classes, should be considered the partial modification of the JAI AffineOpImage for handling input ROI data.
 
-The affine transformation is an operation which mantains the lines straight and parallels. The affine transformation that the AffineNoDataDescriptor must perform can be passed  
+The affine transformation is an operation which mantains the lines straight and parallels. Transformations with these charachteristics are: translation, scale, rotation and shear. The affine transformation that the AffineNoDataDescriptor must perform can be passed by using an instance of the **AffineTransformation** class. Even the interpoloation object provided is important because it changes the way the final image is created; a wider interpolation kernel will slow the computation but the final result will be better than that of an image interpolated with a nearest-neighbor interpolation type. If the interpolator belongs to one of the 3 new classes inside the roi-aware-op project, it is possible to set the range of source No Data at the interpolator initialization, and then using it during the interpolation; at the interpolator creation time, the user must even define the value for the destination No Data, used for filling the pixel containing a not accepted data value. If the interpolator doesn't belong to one of the 3 classes inside this project, the destination No Data value should be defined when the affine operation is performed. The next parameter to pass to the descriptor is the eventual ROI object used on computations. The last 2 parameters to set are two boolean: the first is useful only in presence of ROI and indicated if a ROI RasterAccessor must be used for checking if every pixel belongs or not to the ROI; the second parameter indicates whether the pixel outside the final image bounds should be filled with the destination No Data value or not.
 
-defined by the user with an instance of the **AffineTransformation** class. The transformation could be a translation, scale, rotation, shear.   
-
-
-
-
-   
