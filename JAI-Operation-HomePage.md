@@ -4,3 +4,12 @@ Currently the new JAI operations are:
 
 * [**Mosaic**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Mosaic-Operation)
 * [**Scale**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Scale-Operation)
+
+
+The new version of the _Scale_ and _Affine_ operation supports the ROI and No Data with the help of the 3 new interpolators used:
+
+* **InterpolatorNearestNew.java** for Nearest-Neighbor interpolation.
+* **InterpolatorBilinearNew.java** for Bilinear interpolation.
+* **InterpolatorBicubicNew.java** for Bicubic or Bicubic2 interpolation
+
+All of them are extension of the abstract class **Interpolation.java** and perform the 3 types of interpolations described above, but these 3 interpolators also gives the possibility to set a ROI or a No Data Range and then every interpolator will take in account the presence of them inside the calculations. These interpolators support every type of data, so they can be used with any kind of image, even for binary images. These interpolators are located inside the _utilities_ module of the **roi-aware-op** project. A junit test-class called InterpTest.java is used for testing the functionality of this 3 interpolation types.
