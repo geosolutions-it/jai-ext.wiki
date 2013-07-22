@@ -13,7 +13,7 @@ This new version of the Affine operation uses 3 classes:
 
 * **AffineNoDataOpImage.java** : this class is an extension of the AffineOpImage class and performs a user-defined affine transformation with the supplied interpolation type. 
 * **AffineNoDataDescriptor.java** : this class describes the parameters used for executing an affine operation on the selected image and provides an efficient method for calling the AffineNoDataOpImage on it.
-* **AffineNoDataCRIF.java** : this class is a ContextualRenderedImageFactory which is used by the JAI api when the method JAI.create("AffineNoData") is called. 
+* **AffineNoDataCRIF.java** : this class is a ContextualRenderedImageFactory used by the JAI api when the method JAI.create("AffineNoData") is called. 
 
 In addition to these 3 classes, should be considered the partial modification of the JAI AffineOpImage for handling input ROI data.
 
