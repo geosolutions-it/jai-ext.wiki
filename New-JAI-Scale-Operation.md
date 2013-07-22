@@ -26,6 +26,6 @@ The tests that checks the functionality of the described classes are this:
 * **BilinearTest.java**
 * **BicubicTest.java**
 * **ImageRGBTest.java**
-* **CoverageClassTest**
+* **CoverageClassTest.java**
 
 The first 3 tests perform the scale operation with the 3 different kind of interpolation on 3 band images of all types, with and without ROI, with and without No Data. The 4th class performs a scale operation with all of the interpolation type on a RGB real image with ROI but without No Data check. The 5th test class is used for testing the functionality of the already described TranslatorOpImage class and CopyOpImage class and of the ScaleNoDataDescriptor getProperty() method. These 5 classes are extension of the class **TestScale.java** (which is in turn an extension of  the abstract class **TestBase.java** ), in which are defined the test methods and image creations methods that are called by the related subclasses.    
