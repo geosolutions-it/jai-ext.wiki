@@ -20,6 +20,29 @@ The other 2 classes are only used at the ScaleNoDataOpImage instantiation time: 
 
 For translation operations on a interval and without ROI, the ScaleCRIF class calls the **TranslateOpImage.java** class that performs this operation in a faster way by simply calling the tile.createTranslatedChild(tileXindex,tileYindex).
 
+A simple code for better understanding the scale operation:
+
+```
+// destNumBand = destination image band number
+// minYpositionIndex, minXpositionIndex = destination image minimum index values on the source array 
+// destHeight, destWidth = destination image dimensions
+// sourceDataArray, destinationDataArray = source and destination image data array
+// ROI = possible roi object
+// noDataRange = possible range of source no data
+
+for(int k = 0; k < destNumBand; k++){
+    for(int j = minYpositionIndex; j < destHeight; j++){
+        for(int i = minXpositionIndex; i < destWidth; i++){            
+            int sourceValue = sourceDataArray[k][i + j];
+            int destinationValue = interpolate(i,j,k,sourceValue, ROI, noDataRange);
+            destinationDataArray[k][i + j] = destinationValue;
+        } 
+    }
+}
+``` 
+
+
+
 The tests that checks the functionality of the described classes are this:
 
 * **NearestTest.java**
