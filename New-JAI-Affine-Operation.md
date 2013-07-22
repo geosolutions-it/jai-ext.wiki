@@ -21,6 +21,29 @@ The affine transformation is an operation which mantains the lines straight and 
 
 When the create method is executed, the RenderedImageFactory associated to this version of the JAI affine operation is called. By evaluating the transformation matrix values and the presence of the ROI, the RenderedImageFactory choose which class should be called for performing the requested operation. For example, if the affine transformation is a simple translation of an integral value without using any ROI object, then the RenderedImageFactory calls the TranslateIntOpImage instead of the more general AffineNoDataOpImage avoiding the use of any interpolation. 
 
+
+A simple code for better understanding the scale operation:
+
+```
+// destNumBand = destination image band number
+// minYpositionIndex, minXpositionIndex = destination image minimum index values on the source array 
+// destHeight, destWidth = destination image dimensions
+// sourceDataArray, destinationDataArray = source and destination image data array
+// ROI = possible roi object
+// noDataRange = possible range of source no data
+// transform = affine transformation
+
+for(int k = 0; k < destNumBand; k++){
+    for(int j = minYpositionIndex; j < destHeight; j++){
+        for(int i = minXpositionIndex; i < destWidth; i++){            
+            int sourceValue = sourceDataArray[k][i + j];
+            int destinationValue = interpolate(i,j,k,sourceValue ,transform  ROI, noDataRange);
+            destinationDataArray[k][i + j] = destinationValue;
+        } 
+    }
+}
+```
+
 For testing the functionalities of the classes described above, 5 J-Unit test-classes have been created:
 
 * **NearestAffineTest.java** 
