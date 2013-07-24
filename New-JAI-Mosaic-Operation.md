@@ -40,7 +40,7 @@ d[x][y]=numerator/denominator;
 //
 ```
 
-The class described below are in the _it.geosolutions.opimage_ package.
+The class described below are in the _it.geosolutions.jaiext.mosaic_ package.
 
 The new Mosaic OpImage class extends the OpImage abstract class and overrides his methods:
 
