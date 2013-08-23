@@ -3,11 +3,11 @@ This new version of the JAI Affine Operation is provided for supporting ROI and 
 WORKFLOW
 
 * Creation of the jt-affine module inside the jai-ext project.
-* Creation of a JUnit test-class for checking if the these new operators has a correct behaviour.
+* Creation of a JUnit test-class for checking if these new operators have a correct behaviour.
 * Modification and extension of the JAI AffineOpImage class adding the ROI and No Data support.
 * Creation of a RenderedImageFactory and a Descriptor for registering the new Operator and describing its functionalities.
 
-This new version of the Affine operation uses 3 classes:
+This new version of the Affine operation uses 7 classes:
 
 * **AffineOpImage.java** : this class is similar to the old AffineOpImage class but the **computeTile()** method takes into account the presence of the ROI. 
 * **AffineDescriptor.java** : this class describes the parameters used for executing an affine operation on the selected image and provides an efficient method for calling the AffineOpImage on it.
@@ -60,4 +60,12 @@ For testing the functionalities of the classes described above, 5 J-Unit test-cl
 * **CoverageClassTest.java**
 * **ComparisonTest.java**
 
- The first 3 classes execute the affine transformation with 3 different kind of interpolation on synthetic images of different data types(even on binary images). The 4th class tests the functionality of the affine operation on an RGB image. The 5th class tests the functionality of the AffineDescriptor and of the AffineCRIF classes. These 5 classes extends the class **TestAffine.java** (which is on turn an extension of the **TestBase.java** class located in the _jt-utilities_ project). The last test-class compares the computation time between the old and the new AffineDescriptor without ROI or No Data. This test is executed by repeatedly calling the **PlanarImage.getTiles()** method for every cycle and saving the calculation time. At the end of every cycle the JAI TileCache is flushed so that all the image tiles must be recalculated. The average, maximum and minimum computation time are not saved for all the iterations, because the first N iterations are not considered due to the Java HotSpot compilation. The number of the iterations to consider and not can be set by passing respectively these 2 Integer parameters to the JVM: JAI.Ext.BenchmarkCycles and JAI.Ext.NotBenchmarkCycles. The statistics are print to the screen at the end of the process. This test class can even be used for comparing different interpolators with the new AffineDescriptor.
+ The first 3 classes execute the affine transformation with 3 different kind of interpolation on synthetic images of different data types(even on binary images). The 4th class tests the functionality of the affine operation on an RGB image. The 5th class tests the functionality of the AffineDescriptor and of the AffineCRIF classes. These 5 classes extends the class **TestAffine.java** (which is on turn an extension of the **TestBase.java** class located in the _jt-utilities_ project). For these 5 test classes it is possible to set various parameters for seeing the output result of the affine operation: 
+
+* **JAI.Ext.Interactive** boolean parameter, must be set to true for printing the output image to the screen.
+* **JAI.Ext:ImageFill** boolean parameter, must be set to true if the source image must be filled with values different from 0.
+* **JAI.Ext.InverseScale** integral parameter, if set to 0 the image dimensions are increased, if set to 1 decreased.
+* **JAI.Ext.TestSelector** integral parameter, for the first 3 classes it indicates which test to see(from 0 to 4), for the 4th class it indicates the type of interpolation used (from 0 to 2).
+* **JAI.Ext.TransformationSelector** integral parameter, it indicates which kind of transformation is printed, 0 for rotation, 1 for scaling, 2 for translation, 3 for a combination of them.
+
+The last test-class compares the computation time between the old and the new AffineDescriptor without ROI or No Data. This test is executed by repeatedly calling the **PlanarImage.getTiles()** method for every cycle and saving the calculation time. At the end of every cycle the JAI TileCache is flushed so that all the image tiles must be recalculated. The average, maximum and minimum computation time are not saved for all the iterations, because the first N iterations are not considered due to the Java HotSpot compilation. The number of the iterations to consider and not can be set by passing respectively these 2 Integer parameters to the JVM: JAI.Ext.BenchmarkCycles and JAI.Ext.NotBenchmarkCycles. The statistics are print to the screen at the end of the process. This test class can even be used for comparing different interpolators with the new AffineDescriptor.
