@@ -8,7 +8,7 @@ The classes used by the Translate Operation are:
 
 The first class executes the translation operation for every image tile by simply calling the **Raster.createTranslatedChild()** method inside the **getTile()** method. 
 
-The second class is used when a new translation operation is requested. When the method TranslateDescriptor.create is called, then the descriptor takes the input parameters and put them inside an instance of ParameterBlock. If the Image presents a translation X or Y value that is fractional or an image layout is present, then an _IllegalArgumentException_ is thrown by the descriptor. If this condition doesn't happen, then the method JAI.create("Translation") is called. Then the JAI api searches for a RenderedImageFactory with the selected name and found the **TranslateCRIF.java** class. This class then calls the TranslateIntOpImage with the parameterBlock values taken as input.
+The second class is used when a new translation operation is requested. When the method TranslateDescriptor.create is called, then the descriptor takes the input parameters and puts them inside an instance of ParameterBlock. If the Image presents a translation X or Y value that is fractional or an image layout is present, then an _IllegalArgumentException_ is thrown by the descriptor. If this condition doesn't happen the method JAI.create("Translation") is called. When the JAI.create() method is used, the JAI api searches for a RenderedImageFactory with the selected name and, in this case, finds the **TranslateCRIF.java** class. This class then calls the TranslateIntOpImage with the parameterBlock values taken as input.
 
 
 A simple code for understanding the translate operation:
