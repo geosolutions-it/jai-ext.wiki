@@ -19,7 +19,7 @@ The class used by the new scale operations are:
 
 The first class is an abstract class which executes some initialization operation that are common for all kind of interpolation. 
 
-The 2nd and 3rd classes are only used at the ScaleOpImage instantiation time: the descriptor is used for packing all the input parameters inside a parameterBlock and calling the _JAI.create("ScaleNoData")_ method.  When this method is called, the JAI api searches for the RenderedImageFactory associated with the "ScaleNoData" operation and then finds the ScaleCRIF class, which sequentially calls the one of the subclass of the ScaleOpImage and then the scale operation could be done.
+The 2nd and 3rd classes are used when a new scale operation is called: the descriptor is used for packing all the input parameters inside a parameterBlock and calling the _JAI.create("ScaleNoData")_ method.  When this method is called, the JAI api searches for the RenderedImageFactory associated with the "ScaleNoData" operation and then finds the ScaleCRIF class, which sequentially calls the one of the subclass of the ScaleOpImage and then the scale operation could be done.
 
 For translation operations on a interval and without ROI, the ScaleCRIF class calls the **TranslateIntOpImage.java** class from the _jt-translate_ project that performs this operation in a faster way by simply calling the tile.createTranslatedChild(tileXindex,tileYindex). Also if the operation is simply a copy of the source image, then the CopyOpImage is called.
 
