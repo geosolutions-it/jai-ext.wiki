@@ -73,7 +73,7 @@ The second class is an extension of the **OperationDescriptorImpl.java** class c
 
 The third class is an implementation of the **RenderedImageFactory** interface and is used for giving the possibility to create the mosaic RenderedImage by giving an input parameterBlock and calling the JAI.create method. This last operation requests that the Mosaic operation is registered to a new registryFile.jai (located into the META_INF directory) inside the project with a univoke name.
 
-The last class is an older implementation of the MosaicOpImage that is not used because it has worst performances than the MosaicOpImage class. 
+The last class is an older implementation of the MosaicOpImage that is not used because it has worst performance than that of the MosaicOpImage class. 
 
 In the source floder _src/test/java_ there are two test class:
 
