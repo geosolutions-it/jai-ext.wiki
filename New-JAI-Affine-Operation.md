@@ -17,10 +17,13 @@ This new version of the Affine operation uses 3 classes:
 * **AffineBicubicOpImage.java** : this class extends the AffineImage class and is used when the Bicubic interpolation is need.  
 * **AffineGeneralOpImage.java** : this class extends the AffineImage class and is used when the Interpolation type is different from the 3 above or the image is Binary.
 
-The affine transformation is an operation which mantains the lines straight and parallels. Transformations with these charachteristics are: translation, scale, rotation and shear. The affine transformation that the AffineDescriptor.create() method must perform can be passed by using an instance of the **AffineTransformation** class. 
+The affine transformation is an operation which mantains the lines straight and parallels. Transformations with these charachteristics are: translation, scale, rotation and shear. The affine transformation selected can be passed by using an instance of the **AffineTransformation** class. 
 
-When the AffineDescriptor.create method is executed, the input parameters are RenderedImageFactory associated to this version of the JAI affine operation is called. By evaluating the transformation matrix values and the presence of the ROI, the RenderedImageFactory choose which class should be called for performing the requested operation. For example, if the affine transformation is a simple translation of an integral value without using any ROI object, then the RenderedImageFactory calls the TranslateIntOpImage inside the jt-translate moduele instead of the more general AffineNoDataOpImage avoiding the use of any interpolation. 
+The **AffineOpImage.java** class is an abstract class used for inizialization and containing some accessor methods.
 
+The 2nd and 3rd classes are used when a new affine operation is requested. When the **AffineDescriptor.create()** method is executed, the input parameters are packed and used with the _JAI.create("AffineNoData")_ method. Then the JAI api searches for the RenderedImageFactory associate to the operation: **AffineCRIF.java**. By evaluating the transformation matrix values and the presence of the ROI, the AffineCRIF choose which class should be called for performing the requested operation. For example, if the affine transformation is a simple translation of an integral value without using any ROI object, then the RenderedImageFactory calls the TranslateIntOpImage inside the jt-translate module instead of the more general AffineOpImage making the computation faster. 
+
+The AffineNearestOpImage,AffineBilinearOpImage and AffineBicubicOpImage are similar, they only differs for the interpolation type used. They all override the **computeRect()** method of the AffineOpImage.
 
 A simple code for better understanding the affine operation:
 
