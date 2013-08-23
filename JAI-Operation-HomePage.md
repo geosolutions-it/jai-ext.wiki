@@ -17,4 +17,4 @@ The new version of the _Scale_ and _Affine_ operation supports the ROI and No Da
 All of them are extension of the abstract class **Interpolation.java** and perform the 3 types of interpolations described above, but these 3 interpolators also gives the possibility to set a ROI or a No Data Range and then every interpolator will take in account the presence of them inside the calculations. These interpolators support every type of data, so they can be used with any kind of image, even for binary images. These interpolators are located inside the _jt-utilities_ module of the project. A junit test-class called InterpTest.java is used for testing the functionality of this 3 interpolators.
 
 
-The current workflow can be seen with this link: [**JAI-EXT WorkFlow**](https://docs.google.com/spreadsheet/ccc?key=0AvH-B1p4qGi6dFRQVTFDWlEycmtPMms3N1MxV2pTSkE#gid=0)
+The current workflow can be seen at this link: [**JAI-EXT WorkFlow**](https://docs.google.com/spreadsheet/ccc?key=0AvH-B1p4qGi6dFRQVTFDWlEycmtPMms3N1MxV2pTSkE#gid=0)
