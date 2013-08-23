@@ -23,9 +23,9 @@ The **AffineOpImage.java** class is an abstract class used for inizialization an
 
 The 2nd and 3rd classes are used when a new affine operation is requested. When the **AffineDescriptor.create()** method is executed, the input parameters are packed and used with the _JAI.create("AffineNoData")_ method. Then the JAI api searches for the RenderedImageFactory associate to the operation: **AffineCRIF.java**. By evaluating the transformation matrix values and the presence of the ROI, the AffineCRIF choose which class should be called for performing the requested operation. For example, if the affine transformation is a simple translation of an integral value without using any ROI object, then the RenderedImageFactory calls the TranslateIntOpImage inside the jt-translate module instead of the more general AffineOpImage making the computation faster. 
 
-The AffineNearestOpImage,AffineBilinearOpImage and AffineBicubicOpImage are similar, they only differs for the interpolation type used. They all override the **computeRect()** method of the AffineOpImage. When this method is called, it takes the Raster source data and the WritableRaster destination data and put them inside the related RasterAccessor; if ROI is used, even its RasterAccessor is created. These RasterAccessors are all used as parameters for the 6 different Loop() (one for every image dataType) methods, in which the interpolation is performed. Every Loop() method extracts the image data as arrays of pixel data for every band and then starts a loop on all the destination image positions. For every positions the destination pixel value is calculated from a kernel of source pixel: 1x1 for Nearest interpolation, 2x2 for Bilinear interpolation and 4x4 for Bicubic or Bicubic2 interpolation. During the calculation the presence of no Data is taken into account by associating a weight to every kernel pixel. The weight can be set to 0 if the related pixel is a No Data, otherwise it is set to 1. If all the kernel pixels are have 0 weight, the related destination pixel value is set to the special value Destination No Data, choosen by the user at the interpolation creation time. An eventual ROI is considered during calculation by setting the destination pixel to the Destination No Data value only if all the kernel pixels are outside the ROI, otherwise the calculation takes into account even the Out-Of-ROI kernel pixels.
+The AffineNearestOpImage,AffineBilinearOpImage and AffineBicubicOpImage are similar, they only differs for the interpolation type used. They all override the **computeRect()** method of the AffineOpImage. When this method is called, it takes the Raster source data and the WritableRaster destination data and put them inside the related RasterAccessor; if ROI is used, even its RasterAccessor is created. These RasterAccessors together with the destination image bounds are all used as parameters for the 6 different Loop() (one for every image dataType) methods, in which the interpolation is performed. Every Loop() method extracts the image data as arrays of pixel for every band and then starts a loop on all the destination image positions. For every destination positions the source pixel positions are calculated iteratively by updating the initial pixel position on every row. From the source pixel position it is possible to find all the kernel pixels used for calculating the destination pixel value. During the calculation the presence of no Data is taken into account by associating a weight to every kernel pixel. The weight can be set to 0 if the related pixel is a No Data, otherwise it is set to 1. If all the kernel pixels have 0 weight, the related destination pixel value is set to the special value Destination No Data, choosen by the user at the interpolation creation time. An eventual ROI is considered during calculation by setting the destination pixel to the Destination No Data value only if all the kernel pixels are outside the ROI, otherwise the calculation takes into account even the Out-Of-ROI kernel pixels.
 
-The ScaleGeneralOpImage behaviour is similar but it delegates the calculation of the destination pixel to the interpolator used.
+The AffineGeneralOpImage behaviour is similar but it delegates the calculation of the destination pixel to the interpolator used.
 
 A simple code for better understanding the affine operation:
 
@@ -40,10 +40,12 @@ A simple code for better understanding the affine operation:
 
 for(int k = 0; k < destNumBand; k++){
     for(int j = minYpositionIndex; j < destHeight; j++){
-        for(int i = minXpositionIndex; i < destWidth; i++){            
-            int sourceValue = sourceDataArray[k][i + j];
-            int destinationValue = interpolate(i,j,k,sourceValue ,transform  ROI, noDataRange);
-            destinationDataArray[k][i + j] = destinationValue;
+        for(int i = minXpositionIndex; i < destWidth; i++){
+            //Creation of the interpolation kernel            
+            int[][] sourceKernel = sourceDataArray[k][kernel indexes];
+            // Pixel interpolation with the associated kernel
+            destinationDataArray[k][i + j] = interpolate(sourceKernel, transform, ROI, noDataRange);
+            updateXYPositions();
         } 
     }
 }
@@ -56,5 +58,6 @@ For testing the functionalities of the classes described above, 5 J-Unit test-cl
 * **BicubicAffineTest.java**
 * **ImageRGBTest.java**
 * **CoverageClassTest.java**
+* **ComparisonTest.java**
 
-These 5 classes extends the class **TestAffine.java** (which is on turn an extension of the **TestBase.java** class located in the utilities project). The first 3 classes execute the affine transformation with 3 different kind of interpolation on synthetic images of different data types(even on binary images). The 4th class tests the functionality of the affine operation on an RGB image. The last class tests the functionality of the AffineNoDataDescriptor and of the AffineNoDataCRIF classes.
+ The first 3 classes execute the affine transformation with 3 different kind of interpolation on synthetic images of different data types(even on binary images). The 4th class tests the functionality of the affine operation on an RGB image. The 5th class tests the functionality of the AffineDescriptor and of the AffineCRIF classes. These 5 classes extends the class **TestAffine.java** (which is on turn an extension of the **TestBase.java** class located in the _jt-utilities_ project). The last test-class compares the computation time between the old and the new AffineDescriptor without ROI or No Data. This test is executed by repeatedly calling the **PlanarImage.getTiles()** method for every cycle and saving the calculation time. At the end of every cycle the JAI TileCache is flushed so that all the image tiles must be recalculated. The average, maximum and minimum computation time are not saved for all the iterations, because the first N iterations are not considered due to the Java HotSpot compilation. The number of the iterations to consider and not can be set by passing respectively these 2 Integer parameters to the JVM: JAI.Ext.BenchmarkCycles and JAI.Ext.NotBenchmarkCycles. The statistics are print to the screen at the end of the process. This test class can even be used for comparing different interpolators with the new AffineDescriptor.
