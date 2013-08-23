@@ -2,22 +2,30 @@ This JAI scale implementation supports ROI and no data values in the source imag
 
 WORKFLOW:
 
-* creation of new interpolators of type Nearest-Neighbor, Bilinear and Bicubic supporting ROI and no data values. This interpolator simplifies the interpolation used in the scale operation by calling the interpolate() method. ROI and no data support are added for handling these special cases. 
-* creation of various JUnit test-file for checking all the functionality of the JAI scale operation modified using the new interpolator. This test-file tries all the interpolation type for an image and then check if the operation has been done in the correct way.
-* development of a new JAI scale OpImage class to test with the previous test-file, the related Descriptor and RenderedImageFactory. This classes substitute the various JAI scale classes with different interpolation types with only one class that can use all of them by simply changing the interpolator used.
-
+* creation of new interpolators of type Nearest-Neighbor, Bilinear and Bicubic supporting ROI and no data values. These interpolators can be used for every operation. 
+* creation of various JUnit test-file for checking all the functionality of the JAI scale operation modified. These test-files try all the interpolation type for an image and then check if the operation has been done in the correct way.
+* development of a new JAI ScaleOpImage class to test with the previous test-file, the related Descriptor and RenderedImageFactory. These classes substitute the old JAI scale classes.
 
 The class used by the new scale operations are:
 
-* **ScaleNoDataOpImage.java** : this class extends the ScaleOpImage.java class; ScaleNoDataOpImage overrides the computeRect() method of the ScaleOpImage class and performs the scale operation.
-* **ScaleNoDataDescriptor.java** : this class describes the parameters used by the ScaleNoDataOpImage. Also it gives the possibility to validate the input parameters and to extends the ROI data with the same scale with the same scale parameters used on the image(with the getProperty() method).
-* **ScaleNoDataCRIF.java** : this class is the RenderedImageFactory used by JAI for executing the scale operation   when the method _JAI.create("ScaleNoData")_ is called.
+* **ScaleOpImage.java** : this class is similar to the old ScaleOpImage.java class but has in addiction two other methods called preComputePositionsInt() and preComputePositionsFloat(), used for mapping the destination image into the source image point grid.
+* **ScaleDescriptor.java** : this class describes the parameters used by the ScaleOpImage. Also it gives the possibility to validate the input parameters and to extends the ROI data with the same scale parameters used on the image (with the getProperty() method).
+* **ScaleCRIF.java** : this class is the RenderedImageFactory used by JAI for executing the scale operation   when the method _JAI.create("ScaleNoData")_ is called.
+* **ScaleNearestOpImage** : this class extends the ScaleOpImage class and is used when the Nearest interpolation is need.
+* **ScaleBilinearOpImage** : this class extends the ScaleOpImage class and is used when the Bilinear interpolation is need.
+* **ScaleBicubicOpImage** : this class extends the ScaleOpImage class and is used when the Bicubic/Bicubic2 interpolation is need.
+* **ScaleGeneralOpImage** : this class extends the ScaleOpImage class and is used when the Interpolation type is different from the 3 above or the image is Binary.
+* **ScaleNearestOpImage2** and **ScaleNearestOpImage3** : this two class are not used because they have worst performances than the ScaleNearestOpImage class but are kept in the project for future modifications. 
 
-The first class is the most important between them because it executes the scale operation. When the computeRect() method is called, it takes the Raster source data and the WritableRaster destination data and put them inside the related RasterAccessor; if ROI is used, even its RasterAccessor is created. After this step, the destination image pixel positions are calculated from the source positions; these values could be fractional if the destination image pixels are not coincident with the old image ones. This values and the RasterAccessor are all used as parameters for the computeLoop() method, in which the interpolation is performed. The computeLoop() method extracts the image data as arrays of pixel data for every band and then starts a loop on all the destination image positions. For every positions the interpolate() method(or interpolateBinary for binary images) of one interpolator between the 3 described before is called, and returns a destination pixel element. The interpolator() method takes as input the destination pixel position and calculates the value of that pixel by considering only the nearest pixel value or a kernel of the surrounding image pixels. This interpolation operation takes into account the possible presence of a ROI and/or a Range of No-Data; in such case a weight is assigned to every pixel involved in calculation. The weight can be set to 0 if the related pixel is a No Data or falls outside the ROI, otherwise it is set to 1. If all the kernel pixels are have 0 weight, the related destination pixel value is set to the special value Destination No Data, choosen by the user at the interpolation creation time. For binary image interpolation there is no need of no data(pixels can be only 0 or 1), so only the ROI is used but the behavior is equal.
+The first class is an abstract class which executes some initialization operation that are common for all kind of interpolation. 
 
-The other 2 classes are only used at the ScaleNoDataOpImage instantiation time: the descriptor is used for packing all the input parameters inside a parameterBlock and calling the _JAI.create("ScaleNoData")_ method.  When this method is called, the JAI api searches for the RenderedImageFactory associated with the "ScaleNoData" operation and then finds the ScaleNoDataCRIF class, which sequentially calls the ScaleNoDataOpImage and then the scale operation could be done.
+The 2nd and 3rd classes are only used at the ScaleOpImage instantiation time: the descriptor is used for packing all the input parameters inside a parameterBlock and calling the _JAI.create("ScaleNoData")_ method.  When this method is called, the JAI api searches for the RenderedImageFactory associated with the "ScaleNoData" operation and then finds the ScaleCRIF class, which sequentially calls the one of the subclass of the ScaleOpImage and then the scale operation could be done.
 
-For translation operations on a interval and without ROI, the ScaleCRIF class calls the **TranslateOpImage.java** class that performs this operation in a faster way by simply calling the tile.createTranslatedChild(tileXindex,tileYindex).
+For translation operations on a interval and without ROI, the ScaleCRIF class calls the **TranslateIntOpImage.java** class from the _jt-translate_ project that performs this operation in a faster way by simply calling the tile.createTranslatedChild(tileXindex,tileYindex). Also if the operation is simply a copy of the source image, then the CopyOpImage is called.
+
+The ScaleNearestOpImage, ScaleBilinearOpImage and ScaleBicubicOpImage are similar. They all override the **computeRect()** method of the ScaleOpImage class. When the computeRect() method is called, it takes the Raster source data and the WritableRaster destination data and put them inside the related RasterAccessor; if ROI is used, even its RasterAccessor is created. After this step, the destination image pixel positions are precalculated from the source positions with the ScaleOpImage accessor methods; these values could have a fractional part if the destination image pixels are not coincident with the old image ones. These values and the RasterAccessor are all used as parameters for the 6 different **Loop()** (one for every image dataType) method, in which the interpolation is performed. The **Loop()** method extracts the image data as arrays of pixel data for every band and then starts a loop on all the destination image positions. For every positions the destination pixel value is calculated from a kernel of source pixel: 1x1 for Nearest interpolation, 2x2 for Bilinear interpolation and 4x4 for Bicubic or Bicubic2 interpolation. During the calculation an no Data value is taken into account by associating a weight to every pixel involved in the calculation. The weight can be set to 0 if the related pixel is a No Data, otherwise it is set to 1. If all the kernel pixels are have 0 weight, the related destination pixel value is set to the special value _Destination No Data_, choosen by the user at the interpolation creation time. An eventual ROI is considered during calculation by setting the destination pixel to the _Destination No Data_ value only if all the kernel pixels are outside the ROI, otherwise the calculation takes into account even the Out-Of-ROI pixels.
+
+The ScaleGeneralOpImage behaviour is similar but it delegates the calculation of the destination pixel to the interpolator used.
 
 A simple code for better understanding the scale operation:
 
@@ -28,26 +36,30 @@ A simple code for better understanding the scale operation:
 // sourceDataArray, destinationDataArray = source and destination image data array
 // ROI = possible roi object
 // noDataRange = possible range of source no data
+// sourceKernel = kernel used for interpolating pixels
 
 for(int k = 0; k < destNumBand; k++){
     for(int j = minYpositionIndex; j < destHeight; j++){
-        for(int i = minXpositionIndex; i < destWidth; i++){            
-            int sourceValue = sourceDataArray[k][i + j];
-            int destinationValue = interpolate(i,j,k,sourceValue, ROI, noDataRange);
-            destinationDataArray[k][i + j] = destinationValue;
+        for(int i = minXpositionIndex; i < destWidth; i++){
+            //Creation of the interpolation kernel            
+            int[][] sourceKernel = sourceDataArray[k][kernel indexes];
+            // Pixel interpolation with the associated kernel
+            destinationDataArray[k][i + j] = interpolate(sourceKernel, ROI, noDataRange);
         } 
     }
 }
 ```
 
 
-
-The tests that checks the functionality of the described classes are this:
+The tests that checks the classes described above are these:
 
 * **NearestTest.java**
 * **BilinearTest.java**
 * **BicubicTest.java**
 * **ImageRGBTest.java**
 * **CoverageClassTest.java**
+* **ComparisonTest.java**
 
-The first 3 tests perform the scale operation with the 3 different kind of interpolation on 3 band images of all types, with and without ROI, with and without No Data. The 4th class performs a scale operation with all of the interpolation type on a RGB real image with ROI but without No Data check. The 5th test class is used for testing the functionality of the already described TranslatorOpImage class and CopyOpImage class and of the ScaleNoDataDescriptor getProperty() method. These 5 classes are extension of the class **TestScale.java** (which is in turn an extension of  the abstract class **TestBase.java** ), in which are defined the test methods and image creations methods that are called by the related subclasses.    
+The first 3 tests perform the scale operation with the 3 different kind of interpolation on 3 band images of all types, with and without ROI, with and without No Data. The 4th class performs a scale operation with all of the interpolation type on a RGB real image with ROI but without No Data. The 5th test class is used for testing the functionality of the already described TranslateIntOpImage class and CopyOpImage class called by ScaleCRIF and that of the ScaleDescriptor **getProperty()** method. These 5 classes are extension of the class **TestScale.java** (which is in turn an extension of  the abstract class **TestBase.java** ), in which are defined the test methods and image creations methods that are called by the related subclasses. 
+
+The last test makes a comparison between the old and the new version of the ScaleDescriptor without ROI or No Data. The test repeatedly executes a scale operation on all the tiles of an RGB image by calling the **getTiles()** method and then update the average computational time. At the end of every cycle the JAI TileCache is flushed so that all the image tiles must be calculated every time. The average, maximum and minimum computation time are not updated for all the iterations, because the first N iterations are not considered due to the Java HotSpot compilation. The number of the iterations to consider and not can be set by passing respectively these 2 Integer parameters to the JVM: **JAI.Ext.BenchmarkCycles** and **JAI.Ext.NotBenchmarkCycles**. The statistics are print to the screen at the end of the process.   
