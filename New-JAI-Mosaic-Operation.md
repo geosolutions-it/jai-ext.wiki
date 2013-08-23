@@ -65,13 +65,15 @@ The **MosaicOpImage.java** class contains all the operation described but it is 
 * **ImageMosaicBean.java**
 * **MosaicDescriptor.java**
 * **MosaicRIF.java**
+* **MosaicOPImage2.java**
 
 The first class is a java Bean used for setting and getting all the image informations in one single object.
 
 The second class is an extension of the **OperationDescriptorImpl.java** class containing the information about the MosaicOpImage, like the default values, class names and resources. The **validateParameter()** method is used for evaluating if the input parameter are correct for the operation. The **isRenderable** method informs that the image does not support the renderable mode.
 
-The last class is an implementation of the **RenderedImageFactory** interface and is used for giving the possibility to create the mosaic RenderedImage by giving an input parameterBlock and calling the JAI.create method. This last operation requests that the Mosaic operation is registered to a new registryFile.jai (located into the META_INF directory) inside the project with a univoke name.
+The third class is an implementation of the **RenderedImageFactory** interface and is used for giving the possibility to create the mosaic RenderedImage by giving an input parameterBlock and calling the JAI.create method. This last operation requests that the Mosaic operation is registered to a new registryFile.jai (located into the META_INF directory) inside the project with a univoke name.
 
+The last class is an older implementation of the MosaicOpImage that is not used because it has worst performances than the MosaicOpImage class. 
 
 In the source floder _src/test/java_ there are two test class:
 
