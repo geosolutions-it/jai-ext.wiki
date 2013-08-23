@@ -5,6 +5,7 @@ Currently the new JAI operations are:
 * [**Mosaic**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Mosaic-Operation)
 * [**Scale**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Scale-Operation)
 * [**Affine**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Affine-Operation)
+* [**Translate**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Translate-Operation)
 
 
 The new version of the _Scale_ and _Affine_ operation supports the ROI and No Data with the help of the 3 new interpolators used:
