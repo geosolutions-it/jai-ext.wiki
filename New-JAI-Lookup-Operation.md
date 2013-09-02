@@ -10,8 +10,13 @@ The new version of the Lookup operation uses these new classes:
 * **LookupOpImage.java** : this class extends ColormapOpImage and performs the lookup operation.
 * **LookupDescriptor.java** : this class describes the lookup parameters and gives the possibility to create a new instance of the **LookupOpImage.java** class.
 * **LookupCRIF.java** : this class is a RenderedImageFactory called by the JAI.create() method. 
-* **LookupTable.java**
-* **LookupTableByte.java**
-* **LookupTableUShort.java**
-* **LooupTableShort.java**
-* **LookupTableInt.java**
+* **LookupTable.java** : this class abstract stores the table values and must be extended for handling all the possible data Types.
+* **LookupTableByte.java** : this class extends the **LookupTable.java** class and is used for working with byte data images.
+* **LookupTableUShort.java** : this class extends the **LookupTable.java** class and is used for working with unsigned short data images.
+* **LooupTableShort.java** : this class extends the **LookupTable.java** class and is used for working with short data images.
+* **LookupTableInt.java** : this class extends the **LookupTable.java** class and is used for working with integer data images.
+
+
+The lookup operation consists of passing all the source image pixels through a lookup table. 
+
+
