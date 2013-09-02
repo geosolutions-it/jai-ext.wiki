@@ -75,7 +75,7 @@ The third class is an implementation of the **RenderedImageFactory** interface a
 
 The last class is an older implementation of the MosaicOpImage that is not used because it has worst performance than that of the MosaicOpImage class. 
 
-In the source floder _src/test/java_ there are two test class:
+In the source floder _src/test/java_ there are 3 test class:
 
 * **MosaicTestImage.java**
 * **ComparisonTest.java**
