@@ -1,0 +1,3 @@
+In this page is described the implementation of new Statistical operations similar to those of JAI. The main difference between the 2 operation groups consists of a different organization: while the old JAI operations are all subclasses of the **StatisticsOpImage**, the new operations differs for the **Statistics** object used, but the image operator is often the same. 
+
+The JAITools statistical operators could be used ...... CONTINUE FROM HERE
