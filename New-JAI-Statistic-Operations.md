@@ -8,6 +8,6 @@ The JAITools statistical operators could be used for calculating the statistical
 
 The workflow of this module can be described by the following steps:
 * creation of the **Statistics** objects used for calculating some image statistics like mean, sum, variance.
-* creation of the SimpleStatsOpImage, descriptor and RenderedImageFactory classes for working on the image data.
+* creation of the **SimpleStatsOpImage**, descriptor and RenderedImageFactory classes for working on the image data.
 * provide some tests on the previous described classes.
 * creation of the Histogram class.
