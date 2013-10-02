@@ -9,5 +9,36 @@ The JAITools statistical operators could be used for calculating the statistical
 The workflow of this module can be described by the following steps:
 * creation of the **Statistics** objects used for calculating some image statistics like mean, sum, variance.
 * creation of the **SimpleStatsOpImage**, descriptor and RenderedImageFactory classes for working on the image data.
-* provide some tests on the previous described classes.
-* creation of the Histogram class.
+* provide some tests on the previously described classes.
+* creation of the **Histogram** class.
+* ...
+
+Inside this module, these classes are used:
+* **SimpleStatsOpImage.java** : this class is used for computing the provided statistics on every image tile.
+* **SimpleStatsDescriptor.java** : this class provide a description of the operation and indicates which parameters should be passed.
+* **SimpleStatsRIF.java** : this class is a RenderedImageFactory 
+* **Statistics.java** : this abstract class defines the methods for calculating the statistics.
+* **StatsFactory.java** : factory class used for creating various Statistics object.
+* **MeanSum.java** : subclass of the **Statistics.java** class used for calculating the sum or the mean of the image pixels.
+* **Max.java** : subclass of the **Statistics.java** class used for calculating the maximum value of the image pixels
+* **Min.java** : subclass of the **Statistics.java** class used for calculating the minimum value of the image pixels
+* **VarianceSTD.java** : subclass of the **Statistics.java** class used for calculating the variance or the standad deviation of the image pixels.
+
+The **SimpleStatsOpImage** class is an extension of the JAI **OpImage** class and is used for calculating various kind of statistics on the entire image:
+* Mean
+* Sum
+* Max
+* Min
+* Variance
+* Standard Deviation
+
+The computation is performed by storing the statistics for every tile and then accumulating them into a global container by calling the **accumulateStats()** method. This feature has been created for taking advantage of the multithreading inside JAI; with this improvement the statistical calculations can be made in parallel giving the final result in less time than that of the single-threaded statistical calculation. The input data .....
+
+
+
+
+
+
+
+
+
