@@ -61,7 +61,7 @@ For testing the functionalities of the classes described above, 5 J-Unit test-cl
 * **ComparisonTest.java**
 
 
- The first 3 classes execute the affine transformation with 3 different kind of interpolation on synthetic images of different data types(even on binary images). The 4th class tests the functionality of the affine operation on an RGB image. The 5th class tests the functionality of the AffineDescriptor and of the AffineCRIF classes. These 5 classes extends the class **TestAffine.java** (which is on turn an extension of the **TestBase.java** class located in the _jt-utilities_ project). For the first 4 test classes it is possible to set various parameters for seeing the output result of the affine operation: 
+The first 3 classes execute the affine transformation with 3 different kind of interpolation on synthetic images of different data types(even on binary images). The 4th class tests the functionality of the affine operation on an RGB image. The 5th class tests the functionality of the AffineDescriptor and of the AffineCRIF classes. These 5 classes extends the class **TestAffine.java** (which is on turn an extension of the **TestBase.java** class located in the _jt-utilities_ project). For the first 4 test classes it is possible to set various parameters for seeing the output result of the affine operation: 
 
 * **JAI.Ext.Interactive** boolean parameter, must be set to true for printing the output image to the screen.
 * **JAI.Ext.ImageFill** boolean parameter, must be set to true if the source image must be filled with values different from 0.
