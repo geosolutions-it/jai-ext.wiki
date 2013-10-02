@@ -32,7 +32,9 @@ The **SimpleStatsOpImage** class is an extension of the JAI **OpImage** class an
 * Variance
 * Standard Deviation
 
-The computation is performed by storing the statistics for every tile and then accumulating them into a global container by calling the **accumulateStats()** method. This feature has been created for taking advantage of the multithreading inside JAI; with this improvement the statistical calculations can be made in parallel giving the final result in less time than that of the single-threaded statistical calculation. The input data .....
+The computation is performed by storing the statistics for every tile and then accumulating them into a global container by calling the **accumulateStats()** method. This feature has been created for taking advantage of the multithreading inside JAI; with this improvement the statistical calculations can be made in parallel giving the final result in less time than that of the single-threaded statistical calculation. For every tile is created a temporary statistic container which updates the statistics for every pixel by calling the **addSampleNaN()** or **addSampleNoNaN()** method (the first should be used for Double or Float data). The optional presence of NoData Range or ROI object is taken into account by checking if the selected pixel is outside the ROI or is a No Data. When the calculation on the tile is finished, the stored statistics are added to the global container. This operation is wrapped with the "synchronized" keyword for maintaining the class thread-safe. The result of the computation is returned with the **getProperty()** method. 
+
+The SimpleStatsDescriptor and SimpleStatsRIF are the classes ...
 
 
 
