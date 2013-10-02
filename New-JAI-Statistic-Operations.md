@@ -8,10 +8,9 @@ The JAITools statistical operators could be used for calculating the statistical
 
 The workflow of this module can be described by the following steps:
 * creation of the **Statistics** objects used for calculating some image statistics like mean, sum, variance.
-* creation of the **SimpleStatsOpImage**, descriptor and RenderedImageFactory classes for working on the image data.
+* creation of the **SimpleStatsOpImage**, descriptor and RenderedImageFactory classes for having the various statistics on the image data.
 * provide some tests on the previously described classes.
-* creation of the **Histogram** class.
-* ...
+* creation of the **Histogram** class, **HistogramOpImage** and descriptor for the image histogram calculation. 
 
 Inside this module, these classes are used:
 * **SimpleStatsOpImage.java** : this class is used for computing the provided statistics on every image tile.
@@ -72,7 +71,7 @@ Some tests are present for checking if the operation are correctly performed:
 * **SimpleStatTest.java**
 * **ComparisonTest.java**
 
-The first test compares the statistic results returned from all the subclasses of the **Statistics** object. The comparison is made by pre-calculating the statistics and then assuring that those values are equal (with a fixed tolerance) to the **Statistics** objects results. Also this test evaluates if the other methods like accumulateStats() or clearStatistics() do their work. The second test class is used for 
+The first test compares the statistic results returned from all the subclasses of the **Statistics** object. The comparison is made by pre-calculating the statistics and then assuring that those values are equal (with a fixed tolerance) to the **Statistics** objects results. Also this test evaluates if the other methods like **accumulateStats()** or **clearStatistics()** do their work. The second class is used for testing the **SimpleStatsOpImage** operations. In this class all the statistics of an image are calculated by calling the getProperty() method. These statistics are calculated in various modalities with and without No Data, with and without ROI and, if ROI is used, with and without ROI RasterAccessor. The third class estimates the mean calculation time of the SimpleStatsDescriptor (only for Mean and Extrema operations) and the JAI MeanDescriptor or ExtremaDescriptor. This test is executed by repeatedly calling the **getProperty()** method for every cycle and saving the calculation time. At the end of every cycle the JAI TileCache is flushed so that all the image tiles must be recalculated. The average, maximum and minimum computation time are not saved for all the iterations, because the first N iterations are not considered due to the Java HotSpot compilation. The number of the iterations to consider and not can be set by passing respectively these 2 Integer parameters to the JVM: **JAI.Ext.BenchmarkCycles** and **JAI.Ext.NotBenchmarkCycles**. For selecting which of the 2 descriptors must be tested, the **JAI.Ext.OldDescriptor** JVM parameter must be set to true or false(true for the old descriptor and false for the new one); the JVM parameter **JAI.Ext.TestSelector** can be from 0 to 5 and indicates the image data types; the statistic to perform must be indicated with the **JAI.Ext.Statistic** parameter. If the native acceleration should be used, then the **JAI.Ext.Acceleration** parameter must be set to true. Finally, if the user wants to add the NoData or ROI control, the JAI.Ext.RangeUsed and the JAI.Ext.ROIUsed parameters must be respectively set to true. The computation times are print to the screen at the end of the process.
 
 
 
