@@ -1,27 +1,28 @@
 In this page is described the implementation of new Statistical operations similar to those of JAI. The main difference between the 2 operation groups consists of a different organization: while the old JAI operations are all subclasses of the **StatisticsOpImage**, the new operations differ for the **Statistics** object used, but the image operator is often the same. 
 
-The JAITools statistical operators could be used for calculating the statistical parameters of an image but they were not used for 2 main reasons:
+The JAITools statistical operators could be used instead of creating a new module but they were not used for some reasons:
 * the NoData handling is different. While in the Jai-Ext project, NoData are checked inside a single Range of NoData, in the JaiTools project NoData are checked inside a list of Ranges, with a different performance overhead.
 * the Range classes used for the NoData are not the same; Jai-Ext Range class has better performances than that of JaiTools Range.
-* Another reason is that the Jai-Ext Range class is used by all the modules inside the project and then, for compatibility, it has been maintained even in this module.
+* the Jai-Ext Range class is used by all the modules inside the project and then, for compatibility, it has been maintained even in this module.
+* inside the JaiTools statistical operations there is no support for multithreading. 
 
 
 The workflow of this module can be described by the following steps:
 * creation of the **Statistics** objects used for calculating some image statistics like mean, sum, variance.
-* creation of the **SimpleStatsOpImage**, descriptor and RenderedImageFactory classes for having the various statistics on the image data.
+* creation of the **SimpleStatsOpImage**, descriptor and RenderedImageFactory classes for using **Statistics** objects on the image data.
 * provide some tests on the previously described classes.
 * creation of the **Histogram** class, **HistogramOpImage** and descriptor for the image histogram calculation. 
 
 Inside this module, these classes are used:
 * **SimpleStatsOpImage.java** : this class is used for computing the provided statistics on every image tile.
-* **SimpleStatsDescriptor.java** : this class provide a description of the operation and indicates which parameters should be passed.
-* **SimpleStatsRIF.java** : this class is a RenderedImageFactory 
+* **SimpleStatsDescriptor.java** : this class provide a description of the previous operation and indicates which parameters should be passed.
+* **SimpleStatsRIF.java** : this class is a RenderedImageFactory called by the JAI.create() method.
 * **Statistics.java** : this abstract class defines the methods for calculating the statistics.
-* **StatsFactory.java** : factory class used for creating various Statistics object.
-* **MeanSum.java** : subclass of the **Statistics.java** class used for calculating the sum or the mean of the image pixels.
-* **Max.java** : subclass of the **Statistics.java** class used for calculating the maximum value of the image pixels
-* **Min.java** : subclass of the **Statistics.java** class used for calculating the minimum value of the image pixels
-* **VarianceSTD.java** : subclass of the **Statistics.java** class used for calculating the variance or the standad deviation of the image pixels.
+* **StatsFactory.java** : factory class for creating various Statistics object.
+* **MeanSum.java** : subclass of the **Statistics.java** class for finding the sum or the mean of the image pixels.
+* **Max.java** : subclass of the **Statistics.java** class for finding the maximum value of the image pixels
+* **Min.java** : subclass of the **Statistics.java** class for finding the minimum value of the image pixels
+* **VarianceSTD.java** : subclass of the **Statistics.java** class for finding the variance or the standad deviation of the image pixels.
 
 The **SimpleStatsOpImage** class is an extension of the JAI **OpImage** class and is used for calculating various kind of statistics on the entire image:
 * Mean
@@ -31,7 +32,7 @@ The **SimpleStatsOpImage** class is an extension of the JAI **OpImage** class an
 * Variance
 * Standard Deviation
 
-The computation is performed by storing the statistics for every tile and then accumulating them into a global container by calling the **accumulateStats()** method. This feature has been created for taking advantage of the multithreading inside JAI; with this improvement the statistical calculations can be made in parallel giving the final result in less time than that of the single-threaded statistical calculation. For every tile is created a temporary statistic container which updates the statistics for every pixel by calling the **addSampleNaN()** or **addSampleNoNaN()** method (the first should be used for Double or Float data). The optional presence of NoData Range or ROI object is taken into account by checking if the selected pixel is outside the ROI or is a No Data. When the calculation on the tile is finished, the stored statistics are added to the global container. This operation is wrapped with the "synchronized" keyword for maintaining the class thread-safe. The result of the computation is returned with the **getProperty()** method. The types of computations to perform are defined by setting in input an array of **StatsType**( _enum_ class inside the **Statistics** class). If the user wants to calculate 
+The computation is performed by storing the statistics for every tile and then accumulating them into a global container by calling the **accumulateStats()** method. This feature has been created for taking advantage of the multithreading inside JAI; with this improvement the statistical calculations can be made in parallel giving the final result in minor time than that of a single-threaded statistical calculation. For every tile is created a temporary statistic container which updates the statistics for every pixel with the **addSampleNaN()** or **addSampleNoNaN()** method (the first should be used for Double or Float data). The optional presence of NoData Range or ROI object is taken into account by avoiding the statistics update if the selected pixel is outside the ROI or is a No Data. When the operation on the tile is finished, the stored statistics are added to the global container. This operation is wrapped with the "synchronized" keyword for maintaining the class thread-safe. The result of the computation is returned with the **getProperty()** method. The types of computations to perform are defined by setting in input an array of **StatsType**( _enum_ class inside the **Statistics** class). Also the user must select on which band the computations should be done by passing in input an array of band index.
 
 The **SimpleStatsDescriptor** is used for describing the functionalities and the input parameters of the **SimpleStatsOpImage**. The static method _create()_ returns a new instance of the **SimpleStatsOpImage** by calling the **JAI.create()** method. This last operation calls the RenderedImageFactory associated with the selected operation, in this case **SimpleStatsRIF**, which returns a new instance of the **SimpleStatsOpImage**. 
 
@@ -40,8 +41,7 @@ The **StatsFactory** class is used for creating all the subclasses of the **Stat
 All the subclasses of the **Statistics** class must implement the addSample() method for updating the statistics, the accumulateStats() method for aggregating the results from different tiles, the clearStatistic() method for clearing the temporary results of computation and re-starting, the getResult() method which returns the result of the selected statistic.
 
 
-
-A simple code for better understanding the Statistics operation, for example Mean:
+A simple code for better understanding a statistical operation, for example Mean:
 
 ```
 // s[x][y] = pixel value of the source.
@@ -71,10 +71,8 @@ Some tests are present for checking if the operation are correctly performed:
 * **SimpleStatTest.java**
 * **ComparisonTest.java**
 
-The first test compares the statistic results returned from all the subclasses of the **Statistics** object. The comparison is made by pre-calculating the statistics and then assuring that those values are equal (with a fixed tolerance) to the **Statistics** objects results. Also this test evaluates if the other methods like **accumulateStats()** or **clearStatistics()** do their work. The second class is used for testing the **SimpleStatsOpImage** operations. In this class all the statistics of an image are calculated by calling the getProperty() method. These statistics are calculated in various modalities with and without No Data, with and without ROI and, if ROI is used, with and without ROI RasterAccessor. The third class estimates the mean calculation time of the SimpleStatsDescriptor (only for Mean and Extrema operations) and the JAI MeanDescriptor or ExtremaDescriptor. This test is executed by repeatedly calling the **getProperty()** method for every cycle and saving the calculation time. At the end of every cycle the JAI TileCache is flushed so that all the image tiles must be recalculated. The average, maximum and minimum computation time are not saved for all the iterations, because the first N iterations are not considered due to the Java HotSpot compilation. The number of the iterations to consider and not can be set by passing respectively these 2 Integer parameters to the JVM: **JAI.Ext.BenchmarkCycles** and **JAI.Ext.NotBenchmarkCycles**. For selecting which of the 2 descriptors must be tested, the **JAI.Ext.OldDescriptor** JVM parameter must be set to true or false(true for the old descriptor and false for the new one); the JVM parameter **JAI.Ext.TestSelector** can be from 0 to 5 and indicates the image data types; the statistic to perform must be indicated with the **JAI.Ext.Statistic** parameter. If the native acceleration should be used, then the **JAI.Ext.Acceleration** parameter must be set to true. Finally, if the user wants to add the NoData or ROI control, the JAI.Ext.RangeUsed and the JAI.Ext.ROIUsed parameters must be respectively set to true. The computation times are print to the screen at the end of the process.
+The first test compares the statistic results returned from all the subclasses of the **Statistics** object. The comparison is made by pre-calculating the statistics and then assuring that those values are equal (with a fixed tolerance) to the **Statistics** objects results. Also this test evaluates if the other methods like **accumulateStats()** or **clearStatistics()** do their work. 
 
+The second class is used for testing the **SimpleStatsOpImage** operations. In this class all the statistics of an image are calculated by calling the getProperty() method. These statistics are calculated in various modalities with and without No Data, with and without ROI and, if ROI is used, with and without ROI RasterAccessor. 
 
-
-
-
-
+The third class estimates the mean calculation time of the **SimpleStatsDescriptor** (only for Mean and Extrema operations) and the JAI **MeanDescriptor** or **ExtremaDescriptor**. This test is executed by repeatedly calling the **getProperty()** method for every cycle and saving the calculation time. At the end of every cycle the JAI TileCache is flushed so that all the image tiles must be recalculated. The average, maximum and minimum computation time are not saved for all the iterations, because the first N iterations are not considered due to the Java HotSpot compilation. The number of the iterations to consider and not can be set by passing respectively these 2 Integer parameters to the JVM: **JAI.Ext.BenchmarkCycles** and **JAI.Ext.NotBenchmarkCycles**. For selecting which of the 2 descriptors must be tested, the **JAI.Ext.OldDescriptor** JVM parameter must be set to true or false(true for the old descriptor and false for the new one); the JVM parameter **JAI.Ext.TestSelector** can be from 0 to 5 and indicates the image data types; the statistic to perform must be indicated with the **JAI.Ext.Statistic** parameter. If the native acceleration should be used, then the **JAI.Ext.Acceleration** parameter must be set to true. Finally, if the user wants to add the NoData or ROI control, the **JAI.Ext.RangeUsed** and the **JAI.Ext.ROIUsed** parameters must be respectively set to true. The computation times are print to the screen at the end of the process.
