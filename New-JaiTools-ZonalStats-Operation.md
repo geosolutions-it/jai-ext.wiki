@@ -1,0 +1,1 @@
+This operation is a new version of the JaiTools ZonalStats operation supporting multithreading.
