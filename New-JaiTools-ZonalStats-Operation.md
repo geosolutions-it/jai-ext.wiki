@@ -15,6 +15,47 @@ The classes that compose this module are:
 * **ZonalStatsRIF.java** : this class is a RenderedImageFactory associated to the ZonalStats operation called by the _JAI.create()_ method.
 * **ZoneGeometry.java** : this class saves the statistics results for every geometry supplied.
 
-The ZonalStatsOpImage class is the place where all the statistics computations are performed. Before the calculations, a union of all the geometries is calculated for reducing the computations to only this active area. With this trick only the tiles inside the union bounds are considered and the others are skipped. For each active tile, all the pixels are evaluated. The pixel evaluation consists of searching with a spatial index the geometries on which the pixel is contained and then updating(in a synchronized block) the ZoneGeometry instances related to the following geometries. If the classifier image is present, then the related class statistics inside every ZoneGeometry instance are updated. This workflow has been created for supporting a multithreaded environment. 
+The ZonalStatsOpImage class is the place where all the statistics computations are performed. Before the calculations, a union of all the geometries is calculated for reducing the computations to only this active area. With this trick only the tiles inside the union bounds are considered and the others are skipped. For each active tile, all the pixels are evaluated. The pixel evaluation consists of searching with a spatial index the geometries on which the pixel is contained and then updating(in a synchronized block) the ZoneGeometry instances related to the following geometries. If the classifier image is present, then the related class statistics inside every ZoneGeometry instance are updated. This workflow has been created for supporting a multithreaded environment. If an eventual ROI object or No Data Range are passed as input, they are considered inside the calculations by avoiding those pixels which are outside the ROI or are a No Data.
 
-The ZonalStatsDescriptor class is used for describing the input parameters used by the ZonalStatsOpImage and  its functionalities. Also it provides a simple static method called _create_ which takes the input parameters, groups them and finally send in input to the JAI.create() method. This method call the RenderedImageFactory associated with the ZonalStats operation, ZonalStatsRIF. The ZonalStatsRIF class has only one method called create which unpacks the input the parameterBlock and then         
+The ZonalStatsDescriptor class is used for describing the input parameters used by the ZonalStatsOpImage and  its functionalities. Also it provides a simple static method called _create_ which takes the input parameters, groups them and finally send in input to the JAI.create() method. This method call the RenderedImageFactory associated with the ZonalStats operation, ZonalStatsRIF. The ZonalStatsRIF class has only one method called create which unpacks the input the parameterBlock and then returns a new instance of the ZonalStatsOpInage with the input parameters. 
+
+The ZoneGeometry class is an object containing the statistics for the associated geometry. The global container is a Map where every index is a band and the associated value is another Map object. This second Map object has the class as index and a **Statistics** array. With various utility method it is possible to retrieve all of these objects. 
+
+
+A simple pseudo-code for better understanding the ZonalStats operation.
+
+```
+// s[x][y] = pixel value of the source.
+// zoneGeomObj = global statistic container.
+// spatial = spatial index 
+// selectedBand = index for the band where the operation is performed
+// class = index for the class defined by the classifier
+// geometries = list of geometries returned by the spatial index
+// insideROI = boolean indicating that the value is inside ROI.
+// validData = boolean indicating that the value is not a No Data.
+// numTiles,srcHeight,srcWidth = source image tiles number, height, width.
+
+Statistics globalStatObj = StatsFactory.createMeanObject();
+
+for(int t = 0; t<numTiles;t++){
+    if(union.contains(tile.bounds())){
+        for(int y = 0; y<srcHeight;y++){
+            for(int x = 0; x<srcWidth;x++){
+               List geometries = spatial.query(x,y);
+               int class = classifier.getSample(x,y);
+                   for(int i = 0; i < geometries.length; i++){
+                       if(insideROI && validData){
+                           zoneGeomObj[i].add(s[x][y],selectedBand,class,validData);            
+                       }
+                   }
+            }
+        }
+    }
+}
+//Result for the Class 0, supposing the first element of the array stores the Mean value
+double mean = (Double)zoneGeomObj.getResultPerBandperClass(selectedBand,0)[0].getResult();
+```
+
+
+
+        
