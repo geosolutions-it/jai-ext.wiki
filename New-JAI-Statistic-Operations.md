@@ -103,7 +103,7 @@ double[] histogram = (double[])globalStatObj.getResult();
 
 Some tests are present for checking if the operation are correctly performed:
 * **StatisticsTest.java**
-* **SimpleStatTest.java**
+* **CompleteStatsTest.java**
 * **ComparisonTest.java**
 
 The first test compares the statistic results returned from all the subclasses of the **Statistics** object. The comparison is made by pre-calculating the statistics and then assuring that those values are equal (with a fixed tolerance) to the **Statistics** objects results. Also this test evaluates if the other methods like **accumulateStats()** or **clearStatistics()** do their work. 
