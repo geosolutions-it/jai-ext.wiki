@@ -1,4 +1,4 @@
-In this page is described the implementation of new Statistical operations similar to those of JAI. The main difference between the 2 operation groups consists of a different organization: while the old JAI operations are all subclasses of the **StatisticsOpImage**, the new operations differ for the **Statistics** object used, but the image operator is often the same. 
+In this page is described the implementation of new Statistical operations similar to those of JAI. The main difference between the 2 operation groups consists of a different organization: while the old JAI operations are all subclasses of the JAI **StatisticsOpImage** class, the new operations differ for the **Statistics** object used, but the image operator is often the same. 
 
 The JAITools statistical operators could be used instead of creating a new module but they were not used for some reasons:
 * the NoData handling is different. While in the Jai-Ext project, NoData are checked inside a single Range of NoData, in the JaiTools project NoData are checked inside a list of Ranges, with a different performance overhead.
@@ -9,32 +9,46 @@ The JAITools statistical operators could be used instead of creating a new modul
 
 The workflow of this module can be described by the following steps:
 * creation of the **Statistics** objects used for calculating some image statistics like mean, sum, variance.
-* creation of the **SimpleStatsOpImage**, descriptor and RenderedImageFactory classes for using **Statistics** objects on the image data.
-* provide some tests on the previously described classes.
-* creation of the **Histogram** class, **HistogramOpImage** and descriptor for the image histogram calculation. 
+* creation of the **StatisticsOpImage**, descriptor and RenderedImageFactory classes for using **Statistics** objects on the image data.
+* development of some tests on the previously described classes.
 
 Inside this module, these classes are used:
-* **SimpleStatsOpImage.java** : this class is used for computing the provided statistics on every image tile.
-* **SimpleStatsDescriptor.java** : this class provide a description of the previous operation and indicates which parameters should be passed.
-* **SimpleStatsRIF.java** : this class is a RenderedImageFactory called by the JAI.create() method.
+* **StatisticsOpImage.java** : this class is used for computing the provided statistics on every image tile.
+* **StatisticsDescriptor.java** : this class provide a description of the previous operation and indicates which parameters should be passed.
+* **StatisticsRIF.java** : this class is a RenderedImageFactory called by the JAI.create() method.
+* **SimpleStatsOpImage.java** : this subclass of the **StatisticsOpImage.java** class is used for calculating statistics that do not need to store the pixel data in an array. 
+* **ComplexStatsOpImage.java** : this subclass of the **StatisticsOpImage.java** class is used for calculating statistics that store the pixel data.
 * **Statistics.java** : this abstract class defines the methods for calculating the statistics.
 * **StatsFactory.java** : factory class for creating various Statistics object.
 * **MeanSum.java** : subclass of the **Statistics.java** class for finding the sum or the mean of the image pixels.
 * **Max.java** : subclass of the **Statistics.java** class for finding the maximum value of the image pixels
 * **Min.java** : subclass of the **Statistics.java** class for finding the minimum value of the image pixels
-* **VarianceSTD.java** : subclass of the **Statistics.java** class for finding the variance or the standad deviation of the image pixels.
+* **VarianceSTD.java** : subclass of the **Statistics.java** class for finding the variance or the standard deviation of the image pixels.
+* **HistogramMode.java** : subclass of the **Statistics.java** class for calculating the Histogram or the Mode of the image pixels.
+* **Median.java** : subclass of the **Statistics.java** class for finding the Median of the image pixels.
 
-The **SimpleStatsOpImage** class is an extension of the JAI **OpImage** class and is used for calculating various kind of statistics on the entire image:
-* Mean
+The **StatisticsOpImage** class is an extension of the JAI **OpImage** class and is used for calculating various kind of statistics on the entire image:
+
+**Simple Statistics**
+
+* Mean 
 * Sum
 * Max
 * Min
 * Variance
 * Standard Deviation
 
-The computation is performed by storing the statistics for every tile and then accumulating them into a global container by calling the **accumulateStats()** method. This feature has been created for taking advantage of the multithreading inside JAI; with this improvement the statistical calculations can be made in parallel giving the final result in minor time than that of a single-threaded statistical calculation. For every tile is created a temporary statistic container which updates the statistics for every pixel with the **addSampleNaN()** or **addSampleNoNaN()** method (the first should be used for Double or Float data). The optional presence of NoData Range or ROI object is taken into account by avoiding the statistics update if the selected pixel is outside the ROI or is a No Data. When the operation on the tile is finished, the stored statistics are added to the global container. This operation is wrapped with the "synchronized" keyword for maintaining the class thread-safe. The result of the computation is returned with the **getProperty()** method. The types of computations to perform are defined by setting in input an array of **StatsType**( _enum_ class inside the **Statistics** class). Also the user must select on which band the computations should be done by passing in input an array of band index.
+**Complex Statistics** (Note: they need additional parameters at creation time)
 
-The **SimpleStatsDescriptor** is used for describing the functionalities and the input parameters of the **SimpleStatsOpImage**. The static method _create()_ returns a new instance of the **SimpleStatsOpImage** by calling the **JAI.create()** method. This last operation calls the RenderedImageFactory associated with the selected operation, in this case **SimpleStatsRIF**, which returns a new instance of the **SimpleStatsOpImage**. 
+* Histogram
+* Mode
+* Median
+
+The computation is different between the two subclass of the **StatisticsOpImage** class. In the **SimpleStatsOpImage** class it is performed by storing the statistics for every tile and then accumulating them into a global container by calling the **accumulateStats()** method. For every tile is created a temporary statistic container which updates the statistics for every pixel with the **addSampleNaN()** or **addSampleNoNaN()** method (the first should be used for Double or Float data). When the operation on the tile is finished, the stored statistics are added to the global container. This operation is wrapped with the "synchronized" keyword for maintaining the class thread-safe. In the **ComplexStatsOpImage** class the calculation is performed by creating a global container which stores the pixel values. These values are added by calling the *addSampleNaN()** or **addSampleNoNaN()** methods that perform the selected operation in a thread-safe way. When all the image pixels are stored, then the selected statistics are calculated on the stored values.  
+
+These feature have been created for taking advantage of the multithreading inside JAI; with these improvements the statistical calculations can be made in parallel giving the final result in minor time than that of a single-threaded statistical calculation.  The optional presence of NoData Range or ROI object is taken into account by avoiding the statistics update if the selected pixel is outside the ROI or is a No Data.  The result of the computation is returned with the **getProperty()** method. The types of computations to perform are defined by setting in input an array of **StatsType**( _enum_ class inside the **Statistics** class). It is important to remember that the user cannot execute simple statistics with complex ones, because the multithreading is handled in two different ways. Also the user must select on which band the computations should be done by passing in input an array of band index.
+
+The **StatisticsDescriptor** is used for describing the functionalities and the input parameters of the **StatisticsOpImage**. The static method _create()_ returns a **new instance** of the **SimpleStatsOpImage** by calling the **JAI.create()** method. This last operation calls the RenderedImageFactory associated with the selected operation, in this case **StatisticsRIF**, which returns a new instance of the **StatisticsOpImage**. 
 
 The **StatsFactory** class is used for creating all the subclasses of the **Statistics** abstract class. The easiest way to create a new statistic object consists of calling the **createXXXObject()**, where the XXXX stands for the type of statistic to calculate; otherwise it can be created by indicating the index of the selected statistic as indicated by the **StatsType**. 
 
