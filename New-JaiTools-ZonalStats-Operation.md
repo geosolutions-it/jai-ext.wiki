@@ -15,4 +15,4 @@ The classes that compose this module are:
 * **ZonalStatsRIF.java** : this class is a RenderedImageFactory associated to the ZonalStats operation called by the _JAI.create()_ method.
 * **ZoneGeometry.java** : this class saves the statistics results for every geometry supplied.
 
-The ZonalStatsOpImage class is the 
+The ZonalStatsOpImage class is the place where all the statistics computations are performed. Before the calculations, a union of all the geometries is calculated for reducing the computations to only this active area. With this trick only the tiles inside the union bounds are considered and the others are skipped. For each active tile, all the pixels are evaluated. The pixel evaluation consists of searching with a spatial index the geometries on which the pixel is contained and then the ZoneGeometry instances related to the following geometries are updated(in a synchronized block).  
