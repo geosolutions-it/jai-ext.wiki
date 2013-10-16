@@ -91,8 +91,8 @@ for(int t = 0; t<numTiles;t++){
     for(int y = 0; y<srcHeight;y++){
         for(int x = 0; x<srcWidth;x++){
             if(insideROI && validData){
-               // Synchronized operation
-               globalStatObj .addSamplesNoNaN(s[x][y],validData);            
+               // Thread-safe operation
+               globalStatObj.addSamplesNoNaN(s[x][y],validData);            
             }
         }
     }
