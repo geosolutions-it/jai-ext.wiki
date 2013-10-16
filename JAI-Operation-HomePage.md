@@ -7,6 +7,7 @@ Currently the new JAI operations are:
 * [**Affine**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Affine-Operation)
 * [**Translate**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Translate-Operation)
 * [**Lookup**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Lookup-Operation)
+* [**Statistic**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Statistic-Operations)
 
 
 The new version of the _Scale_ and _Affine_ operation supports the ROI and No Data with the help of the 3 new interpolators used:
