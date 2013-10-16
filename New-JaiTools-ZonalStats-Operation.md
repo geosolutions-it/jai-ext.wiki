@@ -1,1 +1,18 @@
-This operation is a new version of the JaiTools ZonalStats operation supporting multiple zones. 
+This operation is a new version of the JaiTools ZonalStats operation supporting multiple zones. The ZonalStats operation consists of calculating various statistics on a list of geometries on an image. Optionally the user can supply a classifier image for computing statistics for each defined class. The main differences between the JaiTools ZonalStats and this new implementation are:
+
+* the possibility to insert in input a list of geometries and calculate their statistics only one time instead of repeating the same operation on all the list of geometries like in the previous implementation.
+* the support for JAI inner multithreading.
+* the presence of a more performant Range class, instead of the JaiTools implementation.   
+
+The WorkFlow for the creation of this module is presented:
+* creation of the **ZoneGeometry** object used for storing the statistics for each geometry
+* creation of the **ZonalStatsOpImage**, descriptor and RenderedImageFactory for executing the ZonalStats operation
+* Testing of the previously written classes.
+
+The classes that compose this module are:
+* **ZonalStatsOpImage.java** : this class performs the ZonalStats operation.
+* **ZonalStatsDescriptor.java** : this class describes the operation and the input parameters for the **ZonalStatsOpImage** class. 
+* **ZonalStatsRIF.java** : this class is a RenderedImageFactory associated to the ZonalStats operation called by the _JAI.create()_ method.
+* **ZoneGeometry.java** : this class saves the statistics results for every geometry supplied.
+
+The ZonalStatsOpImage class is the 
