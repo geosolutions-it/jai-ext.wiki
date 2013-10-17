@@ -61,6 +61,9 @@ For testing the classes described above, two JUnit test-classes have been develo
 * **ZonalStatsTest.java**
 * **ComparisonTest.java**
 
-The first class checks if the ZonalStats operation is performed in the correct way. This purpose is achieved by comparing the result of the calculations with pre-calculated statistics on the same image. 
+The first class checks if the ZonalStats operation is performed in the correct way. This purpose is achieved by comparing the result of the calculations with pre-calculated statistics on the same image. The tests are made with and without No Data and ROI and, in this last case, with an without the presence of a ROI RasterAccessor. The user can choose if an optional classifier class should be created by setting to true the JVM boolean parameter JAI.Ext.Classifier.
+
+The second class compares the old JaiTools ZonalStats operation with the new one. This test is made by calling many times the getProperty() method for one of the two operators and saving the mean, maximum and minimum computation time. At the end of every cycle the JAI TileCache is flushed so that all the image tiles must be recalculated. The average, maximum and minimum computation time are not saved for all the iterations, because the first N iterations are not considered due to the Java HotSpot compilation. The number of the iterations to consider and not can be set by passing respectively these 2 Integer parameters to the JVM: JAI.Ext.BenchmarkCycles and JAI.Ext.NotBenchmarkCycles. For selecting which of the 2 descriptor associated to the operation must be tested, the JAI.Ext.OldDescriptor JVM parameter must be set to true or false(true for the old descriptor and false for the new one); the JVM parameter JAI.Ext.TestSelector can be from 0 to 5 and indicates the image data types; the presence of the classifier can be indicated with the JAI.Ext.Classifier boolean parameter. Finally, if the user wants to add the NoData or ROI control, the JAI.Ext.RangeUsed and the JAI.Ext.ROIUsed parameters must be respectively set to true. The computation times are print to the screen at the end of the process.
+ 
 
         
