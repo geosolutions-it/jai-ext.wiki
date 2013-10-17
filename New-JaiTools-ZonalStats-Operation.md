@@ -26,8 +26,9 @@ A simple pseudo-code for better understanding the ZonalStats operation.
 
 ```
 // s[x][y] = pixel value of the source.
-// zoneGeomObj = global statistic container.
+// zoneGeomObj = array of the geometries statistics container.
 // spatial = spatial index 
+// tile = array containing all the tiles
 // selectedBand = index for the band where the operation is performed
 // class = index for the class defined by the classifier
 // geometries = list of geometries returned by the spatial index
@@ -38,7 +39,7 @@ A simple pseudo-code for better understanding the ZonalStats operation.
 Statistics globalStatObj = StatsFactory.createMeanObject();
 
 for(int t = 0; t<numTiles;t++){
-    if(union.contains(tile.bounds())){
+    if(union.contains(tile[t].bounds())){
         for(int y = 0; y<srcHeight;y++){
             for(int x = 0; x<srcWidth;x++){
                List geometries = spatial.query(x,y);
@@ -56,6 +57,10 @@ for(int t = 0; t<numTiles;t++){
 double mean = (Double)zoneGeomObj.getResultPerBandperClass(selectedBand,0)[0].getResult();
 ```
 
+For testing the classes described above, two JUnit test-classes have been developed:
+* **ZonalStatsTest.java**
+* **ComparisonTest.java**
 
+The first class checks if the ZonalStats operation is performed in the correct way. This purpose is achieved by comparing the result of the calculations with pre-calculated statistics on the same image. 
 
         
