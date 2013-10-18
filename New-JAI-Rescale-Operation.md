@@ -1,0 +1,1 @@
+This new implementation of the Rescale operation is quite similar to that of JAI Rescale operation.
