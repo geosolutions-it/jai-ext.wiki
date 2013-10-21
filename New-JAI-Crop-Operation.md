@@ -35,7 +35,7 @@ for(int t = 0; t<numTiles;t++){
                  //Mosaic operation
                  for(int y = 0; y<srcHeight;y++){
                      for(int x = 0; x<srcWidth;x++){
-                         if(){
+                         if(validData){
                             tile[x][y]=s[x][y];
                          }else{
                             tile[x][y]=destinationNoData;
