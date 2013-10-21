@@ -10,6 +10,7 @@ Currently the new JAI operations are:
 * [**Statistic**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Statistic-Operations)
 * [**ZonalStatistics**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JaiTools-ZonalStats-Operation)
 * [**Crop**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Crop-Operation)
+* [**Rescale**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Rescale-Operation)
 
 
 The new version of the _Scale_ and _Affine_ operation supports the ROI and No Data with the help of the 3 new interpolators used:
