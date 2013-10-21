@@ -29,8 +29,6 @@ A simple pseudo-code for understanding the crop operation:
 // destinationNoData = value indicating destination No Data.
 // numTiles,srcHeight,srcWidth = source image tiles number, height, width.
 
-Statistics globalStatObj = StatsFactory.createMeanObject();
-
 for(int t = 0; t<numTiles;t++){
     if(insideROI && tileInsideBounds){
           if(hasNoData){
