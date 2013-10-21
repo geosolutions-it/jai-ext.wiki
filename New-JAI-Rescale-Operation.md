@@ -1,8 +1,8 @@
-This new implementation of the Rescale operation is equal to that of JAI but with the addition of the support for optional ROI and NoData objects. 
+This new module implements a new version of the JAI Rescale operation with the addition of NoData and ROI support. 
 
 The workflow of this module can be divied in two steps:
-*  creation of the class for performing the Rescale operation
-*  test of the previously created classes.
+*  creation of the classes for performing the Rescale operation
+*  testing of the previously created classes.
 
 The classes that compose this module are:
 * **RescaleOpImage.java** : this class is the place where the rescale operation is done.
