@@ -12,6 +12,7 @@ Currently the new JAI operations are:
 * [**Crop**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Crop-Operation)
 * [**Rescale**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Rescale-Operation)
 * [**Null**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Null-Operation)
+* [**BandMerge**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-BandMerge-Operation)
 
 
 The new version of the _Scale_ and _Affine_ operation supports the ROI and No Data with the help of the 3 new interpolators used:
