@@ -40,3 +40,12 @@ for(int sourceId = 0, int dBand = 0; sourceId<numSources;sourceId++){
     }
 }
 ``` 
+
+The test-classes associated with this module are:
+* **BandMergeTest.java**
+* **ComparisonTest.java**
+
+
+The first class ensures that the final image contains all the bands of the input image. The tests are executed by taking the upper-left image tile and checking that for each destination band the values are equals to that of the related source band. Each test is executed with and without NoData values and all the JAI data types are tested. 
+
+The second test-class is used for evaluating the performances of the two bandmerge operators. This test is made by executing the bandmerge operation with one of the two BandMergeDescriptor and saving the mean, maximum and minimum computation time. At the end of every cycle the JAI TileCache is flushed so that all the image tiles must be recalculated. The average, maximum and minimum computation time are not saved for all the iterations, because the first N iterations are not considered due to the Java HotSpot compilation. The number of the iterations to consider and not can be set by passing respectively these 2 Integer parameters to the JVM: JAI.Ext.BenchmarkCycles and JAI.Ext.NotBenchmarkCycles. For selecting which of the 2 descriptor associated to the operation must be tested, the JAI.Ext.OldDescriptor JVM parameter must be set to true or false(true for the old descriptor and false for the new one); the JVM parameter JAI.Ext.TestSelector can be from 0 to 5 and indicates the image data type. Finally, if the user wants to add the NoData, the JAI.Ext.RangeUsed parameter must be set to true. The computation times are print to the screen at the end of the process. 
