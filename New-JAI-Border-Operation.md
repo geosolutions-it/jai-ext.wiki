@@ -1,1 +1,1 @@
-The "Border" operation takes an image and a
+The "Border" operation adds the borders to an input image. The user can define the Padding for each image border. There are 
