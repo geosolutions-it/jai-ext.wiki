@@ -25,7 +25,7 @@ A simple pseudo-code for better understanding the border operation:
 // validData = boolean indicating that the value is not a No Data.
 // destinationNoData = value indicating destination No Data.
 // borderTile = boolean indicating that the tile is on the image border.
-// checkBorderNoData() simple method for filling the No Data values with the destinationNoData value.
+// checkBorderNoData() = simple method for filling the No Data values with the destinationNoData value.
 // numTiles,srcHeight,srcWidth = source image tiles number, height, width.
 
 // Copying data into the inner tiles
@@ -50,3 +50,13 @@ For checking the border operation these test-classes are used:
 * **BorderTest.java**
 * **ComparisonTest.java**
 
+The first class tests if the borders are filled in the way defined by the border type. The tests are made for all the JAI allowed data types, for all the BorderExtender types, with and without No Data. For ensuring that the borders are correct, a border region of the image is taken and its border values are checked.
+
+The second test-class is used for evaluating the performances of this version of the border operator and the old JAI one. This test is made by executing the _Border_ operation with one of the two BorderDescriptor and saving the mean, maximum and minimum computation time. At the end of every cycle the JAI TileCache is flushed so that all the image tiles must be recalculated. The average, maximum and minimum computation time are not saved for all the iterations, because the first N iterations are not considered due to the Java HotSpot compilation. The number of the iterations to consider and not can be set by passing respectively these 2 Integer parameters to the JVM: JAI.Ext.BenchmarkCycles and JAI.Ext.NotBenchmarkCycles. For selecting which of the 2 descriptor associated to the operation must be tested, the JAI.Ext.OldDescriptor JVM parameter must be set to true or false(true for the old descriptor and false for the new one); the JVM parameter JAI.Ext.TestSelector can be from 0 to 5 and indicates the image data type. The BorderExtender type can be choosen by typing a value from 0 to 3 to the JVM Integer parameter JAI.Ext.BorderType where:
+
+* 0 indicates border filled with a 0 constant value.
+* 1 indicates border filled with the edge of the image.
+* 2 indicates border filled with the reflection of the image edge.
+* 3 indicates border filled by wrapping the image with the opposite edge values.
+
+Finally, if the user wants to add the NoData, the JAI.Ext.RangeUsed parameter must be set to true. The computation times are print to the screen at the end of the process.
