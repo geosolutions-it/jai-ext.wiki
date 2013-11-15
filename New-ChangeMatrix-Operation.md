@@ -29,12 +29,30 @@ for(int y = 0; y<srcHeight;y++){
 }
 ```
 
+The calculations on the ChangeMatrix are executed inside the **ChangeMatrixOpImage** class. This class takes in input the two images, the ChangeMatrix object, an optional ROI if needed, and an integer value called **PixelMultiplier** used for processing the pixels of the two images. The **ChangeMatrixOpImage** executes two different operations:
+* calculates the **ChangeMatrix** by setting each couple of pixels from the source and reference images.
+* processes the input images and return a result image where each pixel is a combination of the source and reference images, so that for 2 pixel with the same source and same reference pixel value (source and reference could be different), the result pixel will be the same. 
+
+The operation on the pixel values can be resumed with this simple pseudo-code:
+```
+// s[x][y] = pixel value of the source.
+// r[x][y] = pixel value of the reference.
+// d[x][y] = pixel value of the result image.
+// pixelMultiplier = constant value used for processing pixels.
+// insideROI = boolean indicating that the pixel is contained in the optional ROI object(if provided).
+// srcHeight,srcWidth = source image tiles number, height, width.
+
+// Pixel Processing
+for(int y = 0; y<srcHeight;y++){
+    for(int x = 0; x<srcWidth;x++){
+        if(insideROI){
+            // Processing
+            d[x][y] = r[x][y] + pixelMultiplier * s[x][y];
+        }                                
+    }
+}
+```
+
+With this operation it is simple to find the reference class from each pixel by simply calculating the module of the pixel with the multiplier, and the source class by subtracting the reference value from the pixel value and then dividing for the multiplier. 
 
 
-
-
-
-
- 
-
-The result image from the **ChangeMatrix** operation is calculated  
