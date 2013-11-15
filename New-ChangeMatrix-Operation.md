@@ -57,4 +57,27 @@ for(int y = 0; y<srcHeight;y++){
 
 With this operation it is simple to find the reference class from each pixel by simply calculating the module of the pixel with the multiplier, and the source class by subtracting the reference value from the pixel value and then dividing for the multiplier. It is worth to point out that this algorithm could change the data type of the output image, because the final result could be bigger than the maximum value allowed for the input image data type.
 
+The **ChangeMatrixDescriptor** class defines the input parameters of the **ChangeMatrix** operation used by JAI for register the operation.
 
+The **ChangeMatrixRIF** class is a RenderedImageFactory associated to the **ChangeMatrix** operation. This class is called when the _JAI.create()_ method is called with the argument string "ChangeMatrix" and a parameterBlock object containing all the parameters associated with the operation. The **ChangeMatrixRIF** takes the parameterBlock, unpacks the parameters and passes them to a new instance of the "ChangeMatrixOpImage".
+
+
+For evaluating the functionalities of the "ChangeMatrix" operation these test-classes are used:
+* **ChangeMatrixTest**
+* **SpeedChangeMatrixTest**
+
+The first class contains multiple tests for checking various 
+
+
+
+
+
+
+Maven dependency associated with this module
+```
+<dependency>
+    <groupId>it.geosolutions-jai-ext</groupId>
+    <artifactId>change-matrix</artifactId>
+    <version>1.0-SNAPSHOT</version>
+</dependency>
+```
