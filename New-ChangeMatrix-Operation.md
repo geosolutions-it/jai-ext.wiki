@@ -1,5 +1,7 @@
 The **ChangeMatrix** operation is a new operation that takes in input two images, one called Reference image and the other called Source image, and counts, for each couple of source-reference pixels, how many times this couple is present. The pixel values are called classes, and the **ChangeMatrix** is used for storing informations about the possible changes of these. 
 
+It is important to note that the source and reference images _must have_ the same data type, the same dimensions, and _must contain_ only integral data.
+
 The classes that composes this module are:
 * **ChangeMatrix** : this class is the place where the information about the class variations are stored.
 * **ChangeMatrixOpImage** : this class executes the "ChangeMatrix" operation.
@@ -53,6 +55,6 @@ for(int y = 0; y<srcHeight;y++){
 }
 ```
 
-With this operation it is simple to find the reference class from each pixel by simply calculating the module of the pixel with the multiplier, and the source class by subtracting the reference value from the pixel value and then dividing for the multiplier. 
+With this operation it is simple to find the reference class from each pixel by simply calculating the module of the pixel with the multiplier, and the source class by subtracting the reference value from the pixel value and then dividing for the multiplier. It is worth to point out that this algorithm could change the data type of the output image, because the final result could be bigger than the maximum value allowed for the input image data type.
 
 
