@@ -1,4 +1,4 @@
-The **ChangeMatrix** operation is a new operation that takes in input two images, one called Reference image and the other called Source image, and counts, for each couple of source-reference pixels, how many times this couple is present. The pixel values are called classes, and the **ChangeMatrix** is used for storing informations about the possible changes of these. 
+The **ChangeMatrix** operation is a new operation that takes in input two images, one called Reference image and the other called Source image, and counts, for each couple of source-reference pixels, how many times this couple is present. The pixel values are called classes, and the **ChangeMatrix** is used for storing informations about the possible changes of them. 
 
 It is important to note that the source and reference images _must have_ the same data type, the same dimensions, and _must contain_ only integral data.
 
@@ -62,15 +62,15 @@ The **ChangeMatrixDescriptor** class defines the input parameters of the **Chang
 The **ChangeMatrixRIF** class is a RenderedImageFactory associated to the **ChangeMatrix** operation. This class is called when the _JAI.create()_ method is called with the argument string "ChangeMatrix" and a parameterBlock object containing all the parameters associated with the operation. The **ChangeMatrixRIF** takes the parameterBlock, unpacks the parameters and passes them to a new instance of the "ChangeMatrixOpImage".
 
 
-For evaluating the functionalities of the "ChangeMatrix" operation these test-classes are used:
+For evaluating the functionalities of the **ChangeMatrix** operation these test-classes are used:
 * **ChangeMatrixTest**
 * **SpeedChangeMatrixTest**
 
-The first class contains multiple tests for checking if the ChangeMatrixOpImage class throws an exception if the input parameters are not correctly set. Also various test ensures that both the changematrix calculation and the pixel processing are done in a correct way. Some tests are executed with a ROI object. The tests are made for all the allowed data types both in input and output.  
+The first class contains multiple tests for checking if the **ChangeMatrixOpImage** class throws an exception when the input parameters are not correctly set. Also various tests ensure that both the changematrix calculation and the pixel processing are done in a right way. Some tests are executed with a ROI object. The tests are made for all the allowed data types both in input and output(if the data type is changed).  
 
-The second class contains a single test which executes the ChangeMatrix operation on the same image multiple times, and after each calculation flushes the tile cache from the destination image tiles. At the end of all the cycles, the mean calculation time is returned. Not all the cycle are taken into account, because the first N (where N can be defined by the user or left by default to 20) cycles are considered due to the Java HotSpot compilation. Then the result is printed to the screen.  
+The second class contains a single test which executes the ChangeMatrix operation on the same image multiple times, and after each calculation flushes the tile cache from the destination image tiles, so that the calculation must be restarted. At the end of all the cycles, the mean calculation time is returned. Not all the cycle are taken into account, in fact the first N (where N can be defined by the user or left by default to 20) cycles are not considered due to the Java HotSpot compilation. The result is printed to the screen.  
 
-Maven dependency associated with this module
+Maven dependency associated with this module:
 ```
 <dependency>
     <groupId>it.geosolutions-jai-ext</groupId>
