@@ -66,12 +66,9 @@ For evaluating the functionalities of the "ChangeMatrix" operation these test-cl
 * **ChangeMatrixTest**
 * **SpeedChangeMatrixTest**
 
-The first class contains multiple tests for checking various 
+The first class contains multiple tests for checking if the ChangeMatrixOpImage class throws an exception if the input parameters are not correctly set. Also various test ensures that both the changematrix calculation and the pixel processing are done in a correct way. Some tests are executed with a ROI object. The tests are made for all the allowed data types both in input and output.  
 
-
-
-
-
+The second class contains a single test which executes the ChangeMatrix operation on the same image multiple times, and after each calculation flushes the tile cache from the destination image tiles. At the end of all the cycles, the mean calculation time is returned. Not all the cycle are taken into account, because the first N (where N can be defined by the user or left by default to 20) cycles are considered due to the Java HotSpot compilation. Then the result is printed to the screen.  
 
 Maven dependency associated with this module
 ```
