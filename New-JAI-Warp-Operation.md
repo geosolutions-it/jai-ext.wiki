@@ -25,5 +25,9 @@ Warp is an operation which can cause distorsion on the input pixels positions an
 For executing the Warp operation, the user can also directly call the _JAI.create(...)_ method with the associated **ParameterBlock** object by setting as operation name "WarpNoData".
 
 The other four subclasses of **WarpOpImage** are quite similar between them, because they only override the **computeRect()** method of their super class and calculate the warp for each destination image tile. The calculation steps are these:
-* backward mapping from the destination pixel positions to the source pixel positions with the **Warp** object.
-* Selection of the pixel values associated to the image positions 
+* backward mapping from the destination pixel positions to the source pixel positions with the **Warp** object;
+* Selection of the pixel values related to the source positions;
+* If ROI or No Data are present, check if the source pixel values are outside of the ROI or No Data;
+* Pixel interpolation;
+* Saving of the final value into the destination image tile.
+
