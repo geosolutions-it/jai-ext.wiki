@@ -16,26 +16,25 @@ The classes used by the Warp operation are:
 * **WarpGeneralOpImage.java** : Subclass of the **WarpOpImage** class to use when the interpolation object is none of the 3 defined above.
 * **JaiI18N.java** : Utility class for loading definitions from a property file.
 
-Warp is an operation which can cause distorsion on the input pixels positions and is defined in Java by the **Warp.java**. Any instance of this class must be able to apply the transformation on the defined point, line, Rectangle. 
+Warp is an operation which can cause distorsion on the input pixels positions and is defined in Java by the **Warp.java** class. Any instance of this class must be able to apply the transformation on the defined point, line, Rectangle. 
 
-**WarpOpImage.java** class is an abstract class used for the operation inizialization and containing some accessor methods.
+**WarpOpImage.java** class is an abstract class used for the inizialization and containing some accessor methods.
 
-**WarpDescriptor.java** and **WarpRIF.java** are two fundamental class for calculating an operation with JAI. The first class defines the operation parameters and also their default values. With its static method _create(...)_ it is possible to define the input parameters and source and then the descriptor internally groups these parameters into a **ParameterBlock** object and authomatically calls the _JAI.create(...)_ method. This method then searches for the RenderedImageFactory associated to the Warp operation, **WarpRIF**, and requests a new instance of the **WarpOpImage** class. The RenderedImageFactory takes the **ParameterBlock** object and searches for the subclass of the **WarpOpImage** associated to the interpolation object provided. Note that interpolation must be always defined.
+**WarpDescriptor.java** and **WarpRIF.java** are two fundamental class for calculating an operation with JAI. The first class defines the operation parameters and also their default values. With its static method _create(...)_ it is possible to set the input parameters and source, then the descriptor internally groups these parameters into a **ParameterBlock** object and passes it to the _JAI.create(...)_ method. This method then searches for the RenderedImageFactory associated to the Warp operation, **WarpRIF**, and requests a new instance of the **WarpOpImage** class. The RenderedImageFactory takes the **ParameterBlock** object and searches for the subclass of the **WarpOpImage** associated to the interpolation object provided. Note that interpolation must be always defined.
 
-For executing the Warp operation, the user can also directly call the _JAI.create(...)_ method with the associated **ParameterBlock** object by setting as operation name "WarpNoData".
+For executing the Warp operation, the user can also directly call the _JAI.create(...)_ method with the associated **ParameterBlock** object but must set "WarpNoData" as operation name.
 
-The other four subclasses of **WarpOpImage** are quite similar between them, because they only override the **computeRect()** method of their super class and calculate the warp for each destination image tile. The calculation steps are these:
+The other four subclasses of **WarpOpImage** are quite similar between them, because they only override the **computeRect()** method of their super class and calculate the warp for each destination image tile. The calculation steps are:
 * backward mapping from the destination pixel positions to the source pixel positions with the **Warp** object;
 * Selection of the pixel values related to the source positions;
-* If ROI or No Data are present, check if the source pixel values are outside of the ROI or No Data;
+* If ROI or No Data are present, check if the source pixel values are outside of the ROI or are No Data;
 * Pixel interpolation;
-* Saving of the final value into the destination image tile.
+* Saving of the final value into the associated destination pixel position.
 
-A simple code for better understanding the Warp operation:
-
+A simple pseudo-code for better understanding the Warp operation:
 
 ```
-// destNumBand = destination image band number
+// numBand = image band number
 // minYpositionIndex, minXpositionIndex = destination image minimum index values on the source array 
 // destHeight, destWidth = destination image dimensions
 // src, dest = source and destination images
@@ -45,7 +44,7 @@ A simple code for better understanding the Warp operation:
 // interp = interpolation object
 // x,y = source index positions
 
-for(int k = 0; k < destNumBand; k++){
+for(int b = 0; b < numBand; b++){
     for(int j = minYpositionIndex; j < destHeight; j++){
         double[] sourcePixelPositions = warp.warpRect(0,j,destWidth,1)
         
@@ -54,13 +53,13 @@ for(int k = 0; k < destNumBand; k++){
             x = round(sourcePixelPositions[i]);
             y = round(sourcePixelPositions[i+1]);
             //NoData and ROI check
-            int pixel = src(x,y);
+            int pixel = src(x,y,b);
             if(roi.contains(pixel)){
-                dest(i,j) = background;
+                dest(i,j,b) = background;
             } else if(noDataRange.contains(pixel)){
-                dest(i,j) = background;
+                dest(i,j,b) = background;
             }else{
-                dest(i,j) = interp.interpolate(x,y)
+                dest(i,j,b) = interp.interpolate(x,y,b)
             }
         } 
     }
@@ -75,7 +74,10 @@ For testing the Warp operation a few test-classes are present:
 * **GeneralWarpTest.java**
 * **ComparisonTest.java**
 
-The first class is an utility class which provides methods for calculating the warp operation on various kind of images with and without ROI and NoData. The other classes extends **TestWarp** class and uses its methods for creating and testing various images with different data type. The 2nd, 3rd, 4th and 5th test classes do the same four kind of tests, but each one of them uses a different interpolation method:
+The first class is an utility class which provides methods for calculating the warp operation on various kind of images with and without ROI and NoData. The other classes extend **TestWarp** class and use its methods for creating and testing various images with different data type. 
+
+The 2nd, 3rd, 4th and 5th test classes do the same tests, but each one of them uses a different interpolation method. The tests executed are:
+
 1. test on images without using ROI or No Data Range; 
 2. test on images using ROI but without No Data Range;
 3. test on images without using ROI but using No Data Range;
