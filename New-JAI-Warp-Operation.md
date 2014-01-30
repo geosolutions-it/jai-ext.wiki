@@ -7,14 +7,13 @@ WORKFLOW:
 * testing of all the classes.
 
 The classes used by the Warp operation are:
-* **WarpOpImage.java** : extension of the JAI **WarpOpImage.java**; this class is a super class which takes and prepares the input parameters and 
-* **WarpDescriptor.java** : 
-* **WarpRIF.java** :
-* **WarpNearestOpImage.java** :
-* **WarpBilinearOpImage.java** :
-* **WarpBicubicOpImage.java** :
-* **WarpGeneralOpImage.java** :
-* **JaiI18N.java** :
-
+* **WarpOpImage.java** : this class is a super class which takes and prepares the input parameters for the subclasses. It is an extension of the JAI **WarpOpImage.java** class.
+* **WarpDescriptor.java** : this class describes the input parameters to use for the Warp operation and provide an utility method for calculating the warp.
+* **WarpRIF.java** : RenderedImageFactory class associated to the warp operation. This class is called when the JAI.create("WarpNoData",...) method is used.
+* **WarpNearestOpImage.java** : Subclass of the **WarpOpImage** class optimized for the nearest-neighbor interpolation.
+* **WarpBilinearOpImage.java** : Subclass of the **WarpOpImage** class optimized for the bilinear interpolation.
+* **WarpBicubicOpImage.java** : Subclass of the **WarpOpImage** class optimized for the bicubic interpolation.
+* **WarpGeneralOpImage.java** : Subclass of the **WarpOpImage** class to use when the interpolation object is not one of the 3 defined above.
+* **JaiI18N.java** : Utility class for loading definitions from a property file.
 
 
