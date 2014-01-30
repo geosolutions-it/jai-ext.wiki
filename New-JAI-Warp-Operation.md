@@ -35,5 +35,34 @@ A simple code for better understanding the Warp operation:
 
 
 ```
-a
+// destNumBand = destination image band number
+// minYpositionIndex, minXpositionIndex = destination image minimum index values on the source array 
+// destHeight, destWidth = destination image dimensions
+// src, dest = source and destination images
+// roi = possible ROI object
+// noDataRange = possible range of source no data
+// warp = warp transformation object
+// interp = interpolation object
+// x,y = source index positions
+
+for(int k = 0; k < destNumBand; k++){
+    for(int j = minYpositionIndex; j < destHeight; j++){
+        double[] sourcePixelPositions = warp.warpRect(0,j,destWidth,1)
+        
+        for(int i = minXpositionIndex; i < destWidth; i++){
+            //Source pixel positions
+            x = round(sourcePixelPositions[i]);
+            y = round(sourcePixelPositions[i+1]);
+            //NoData and ROI check
+            int pixel = src(x,y);
+            if(roi.contains(pixel)){
+                dest(i,j) = background;
+            } else if(noDataRange.contains(pixel)){
+                dest(i,j) = background;
+            }else{
+                dest(i,j) = interp.interpolate(x,y)
+            }
+        } 
+    }
+}
 ```
