@@ -31,3 +31,9 @@ The other four subclasses of **WarpOpImage** are quite similar between them, bec
 * Pixel interpolation;
 * Saving of the final value into the destination image tile.
 
+A simple code for better understanding the Warp operation:
+
+‘‘‘
+
+a
+‘‘‘
