@@ -16,11 +16,11 @@ The classes used by the Warp operation are:
 * **WarpGeneralOpImage.java** : Subclass of the **WarpOpImage** class to use when the interpolation object is none of the 3 defined above.
 * **JaiI18N.java** : Utility class for loading definitions from a property file.
 
-Warp is an operation which can cause distorsion on the input pixels positions and is defined in Java by the **Warp.java** class. Any instance of this class must be able to apply the transformation on the defined point, line, Rectangle. 
+Warp is an operation which can cause distorsion on the input pixels positions and is defined in Java by the **Warp.java** class. Any instance of this class must be able to apply the defined transformation on a point, line, Rectangle. 
 
 **WarpOpImage.java** class is an abstract class used for the inizialization and containing some accessor methods.
 
-**WarpDescriptor.java** and **WarpRIF.java** are two fundamental class for calculating an operation with JAI. The first class defines the operation parameters and also their default values. With its static method _create(...)_ it is possible to set the input parameters and source, then the descriptor internally groups these parameters into a **ParameterBlock** object and passes it to the _JAI.create(...)_ method. This method then searches for the RenderedImageFactory associated to the Warp operation, **WarpRIF**, and requests a new instance of the **WarpOpImage** class. The RenderedImageFactory takes the **ParameterBlock** object and searches for the subclass of the **WarpOpImage** associated to the interpolation object provided. Note that interpolation must be always defined.
+**WarpDescriptor.java** and **WarpRIF.java** are two fundamental class for calculating an operation with JAI. The first class defines the operation parameters and also their default values. With its static method _create(...)_ it is possible to set the input parameters and source so that the descriptor internally groups these parameters into a **ParameterBlock** object and passes it to the _JAI.create(...)_ method. This method then searches for the RenderedImageFactory associated to the Warp operation, **WarpRIF**, and requests a new instance of the **WarpOpImage** class. The RenderedImageFactory takes the **ParameterBlock** object and searches for the subclass of the **WarpOpImage** associated to the interpolation object provided. Note that interpolation must be always defined.
 
 For executing the Warp operation, the user can also directly call the _JAI.create(...)_ method with the associated **ParameterBlock** object but must set "WarpNoData" as operation name.
 
