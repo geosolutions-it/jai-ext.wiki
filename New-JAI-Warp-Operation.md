@@ -8,8 +8,8 @@ WORKFLOW:
 
 The classes used by the Warp operation are:
 * **WarpOpImage.java** : this class is a super class which takes and prepares the input parameters for the subclasses. It is an extension of the JAI **WarpOpImage.java** class.
-* **WarpDescriptor.java** : this class describes the input parameters to use for the Warp operation and provide an utility method for calculating the warp.
-* **WarpRIF.java** : RenderedImageFactory class associated to the warp operation. This class is called when the JAI.create("WarpNoData",...) method is used.
+* **WarpDescriptor.java** : this class describes the input parameters to use for the Warp operation.
+* **WarpRIF.java** : RenderedImageFactory class associated to the warp operation. This class is called when the _JAI.create("WarpNoData",...)_ method is used.
 * **WarpNearestOpImage.java** : Subclass of the **WarpOpImage** class optimized for the nearest-neighbor interpolation.
 * **WarpBilinearOpImage.java** : Subclass of the **WarpOpImage** class optimized for the bilinear interpolation.
 * **WarpBicubicOpImage.java** : Subclass of the **WarpOpImage** class optimized for the bicubic interpolation.
@@ -18,5 +18,12 @@ The classes used by the Warp operation are:
 
 Warp is an operation which can cause distorsion on the input pixels positions and is defined in Java by the **Warp.java**. Any instance of this class must be able to apply the transformation on the defined point, line, Rectangle. 
 
+**WarpOpImage.java** class is an abstract class used for the operation inizialization and containing some accessor methods.
 
-**WarpOpImage.java** : this class 
+**WarpDescriptor.java** and **WarpRIF.java** are two fundamental class for calculating an operation with JAI. The first class defines the operation parameters and also their default values. With its static method _create(...)_ it is possible to define the input parameters and source and then the descriptor internally groups these parameters into a **ParameterBlock** object and authomatically calls the _JAI.create(...)_ method. This method then searches for the RenderedImageFactory associated to the Warp operation, **WarpRIF**, and requests a new instance of the **WarpOpImage** class. The RenderedImageFactory takes the **ParameterBlock** object and searches for the subclass of the **WarpOpImage** associated to the interpolation object provided. Note that interpolation must be always defined.
+
+For executing the Warp operation, the user can also directly call the _JAI.create(...)_ method with the associated **ParameterBlock** object by setting as operation name "WarpNoData".
+
+The other four subclasses of **WarpOpImage** are quite similar between them, because they only override the **computeRect()** method of their super class and calculate the warp for each destination image tile. The calculation steps are these:
+* backward mapping from the destination pixel positions to the source pixel positions with the **Warp** object.
+* Selection of the pixel values associated to the image positions 
