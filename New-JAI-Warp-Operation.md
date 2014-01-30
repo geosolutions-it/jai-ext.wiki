@@ -13,7 +13,10 @@ The classes used by the Warp operation are:
 * **WarpNearestOpImage.java** : Subclass of the **WarpOpImage** class optimized for the nearest-neighbor interpolation.
 * **WarpBilinearOpImage.java** : Subclass of the **WarpOpImage** class optimized for the bilinear interpolation.
 * **WarpBicubicOpImage.java** : Subclass of the **WarpOpImage** class optimized for the bicubic interpolation.
-* **WarpGeneralOpImage.java** : Subclass of the **WarpOpImage** class to use when the interpolation object is not one of the 3 defined above.
+* **WarpGeneralOpImage.java** : Subclass of the **WarpOpImage** class to use when the interpolation object is none of the 3 defined above.
 * **JaiI18N.java** : Utility class for loading definitions from a property file.
 
+Warp is an operation which can cause distorsion on the input pixels positions and is defined in Java by the **Warp.java**. Any instance of this class must be able to apply the transformation on the defined point, line, Rectangle. 
 
+
+**WarpOpImage.java** : this class 
