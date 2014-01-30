@@ -66,3 +66,23 @@ for(int k = 0; k < destNumBand; k++){
     }
 }
 ```
+
+For testing the Warp operation a few test-classes are present:
+* **TestWarp.java**
+* **NearestWarpTest.java**
+* **BilinearWarpTest.java**
+* **BicubicWarpTest.java**
+* **GeneralWarpTest.java**
+* **ComparisonTest.java**
+
+The first class is an utility class which provides methods for calculating the warp operation on various kind of images with and without ROI and NoData. The other classes extends **TestWarp** class and uses its methods for creating and testing various images with different data type. The 2nd, 3rd, 4th and 5th test classes do the same four kind of tests, but each one of them uses a different interpolation method:
+1. test on images without using ROI or No Data Range; 
+2. test on images using ROI but without No Data Range;
+3. test on images without using ROI but using No Data Range;
+4. test on images using ROI and No Data Range.
+
+The user can see the result of one of the four tests by setting the following JVM parameters:
+* **-DJAI.Ext.Interactive** to true(default false);
+* **-DJAI.Ext.TestSelection** to 0(No ROI nor NoData, default), 2(only ROI), 4(only NoData), 5(ROI and NoData).
+
+The last test-class compares the computation time between the old and the new Warp operation. This test is executed by repeatedly calling the _getTiles()_ method for every cycle and saving the calculation time. At the end of every cycle the JAI TileCache is flushed so that all the image tiles must be recalculated. The average, maximum and minimum computation times are not saved for all the iterations, because the first N iterations are not considered due to the Java HotSpot compilation. The number of the iterations to consider and not can be set by passing respectively these 2 Integer parameters to the JVM: _JAI.Ext.BenchmarkCycles_ and _JAI.Ext.NotBenchmarkCycles_. For selecting which one of the 2 descriptors must be tested, the _JAI.Ext.OldDescriptor_ JVM parameter must be set to true or false(true for the old descriptor and false for the new one); for using ROI the _JAI.Ext.ROIUsed_ parameter must be set to true, the same for NoData with the _JAI.Ext.RangeUsed_ parameter. If the native acceleration should be used, then the JAI.Ext.Acceleration JVM parameter must be set to true. The interpolation type can be set by assigning 0(nearest),1(bilinear),2(bicubic) to the _JAI.Ext.InterpSelector_ parameter. The choice of the image data type is defined by the parameter _JAI.Ext.TestSelection_ (0 for byte images, 1 Ushort, 2 Short, 3 Integer, 4 Float, 5 Double). The statistics are print to the screen at the end of the process.
