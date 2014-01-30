@@ -33,7 +33,7 @@ The other four subclasses of **WarpOpImage** are quite similar between them, bec
 
 A simple code for better understanding the Warp operation:
 
-’’’
 
+´´´
 a
-’’’
+´´´
