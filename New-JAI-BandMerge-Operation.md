@@ -6,10 +6,13 @@ The classes that compose this module are:
 * **BandMergeOpImage.java** : this class executes the _BandMerge_ operation.
 * **BandMergeDescriptor.java** : this class defines the parameters and the functionalities of the _BandMerge_ operation.
 * **BandMergeCRIF.java** : this class is a RenderedImageFactory for the _BandMerge_ operation.
+* **ExtendedBandMergeOpImage.java** : this class executes the _BandMerge_ operation with also an additional backward mapping from the destination image to each source image.
 
 The BandMergeOpImage class takes in input an array of images and merges them into a single image. The operation is executed tile by tile. For each of them, each tile pixel is taken from the source image and saved in the destination image band. If No Data are present, then the No Data pixels are not saved, but they are substituted by the user-defined value _destinationNoData_. 
 
 The BandMergeDescriptor defines the functionalities and the input parameters of the _BandMerge_ operation. Also it provides a _create()_ method which merges an image array. This method takes and groups the input parameters inside a parameterBlock object and passes them to the JAI.create() method. With this last operation the RenderedImageFactory associated with the _BandMerge_ operation, BandMergeCRIF, is called and returns a new instance of the BandMergeOpImage. 
+
+The ExtendedBandMergeOpImage class behaves similarly as the BandMergeOpImage class but it also map each destination pixel into the source bounds and searches if it is correctly mapped.   
 
 
 A simple pseudo-code for understanding the BandMerge operation:
