@@ -2,20 +2,20 @@ In this page will be listed all the JAI Operations modified for supporting no da
 
 Currently the new JAI operations are:
 
-* [**Mosaic**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Mosaic-Operation)
-* [**Scale**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Scale-Operation)
-* [**Affine**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Affine-Operation)
-* [**Translate**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Translate-Operation)
-* [**Lookup**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Lookup-Operation)
-* [**Statistic**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Statistic-Operations)
-* [**ZonalStatistics**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JaiTools-ZonalStats-Operation)
-* [**Crop**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Crop-Operation)
-* [**Rescale**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Rescale-Operation)
-* [**Null**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Null-Operation)
-* [**BandMerge**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-BandMerge-Operation)
-* [**Border**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Border-Operation)
-* [**ChangeMatrix**](https://github.com/n-lagomarsini/jai-ext/wiki/New-ChangeMatrix-Operation)
-* [**Warp**](https://github.com/n-lagomarsini/jai-ext/wiki/New-JAI-Warp-Operation)
+* [**Mosaic**](https://github.com/geosolutions-it/jai-ext/wiki/New-JAI-Mosaic-Operation)
+* [**Scale**](https://github.com/geosolutions-it/jai-ext/wiki/New-JAI-Scale-Operation)
+* [**Affine**](https://github.com/geosolutions-it/jai-ext/wiki/New-JAI-Affine-Operation)
+* [**Translate**](https://github.com/geosolutions-it/jai-ext/wiki/New-JAI-Translate-Operation)
+* [**Lookup**](https://github.com/geosolutions-it/jai-ext/wiki/New-JAI-Lookup-Operation)
+* [**Statistic**](https://github.com/geosolutions-it/jai-ext/wiki/New-JAI-Statistic-Operations)
+* [**ZonalStatistics**](https://github.com/geosolutions-it/jai-ext/wiki/New-JaiTools-ZonalStats-Operation)
+* [**Crop**](https://github.com/geosolutions-it/jai-ext/wiki/New-JAI-Crop-Operation)
+* [**Rescale**](https://github.com/geosolutions-it/jai-ext/wiki/New-JAI-Rescale-Operation)
+* [**Null**](https://github.com/geosolutions-it/jai-ext/wiki/New-JAI-Null-Operation)
+* [**BandMerge**](https://github.com/geosolutions-it/jai-ext/wiki/New-JAI-BandMerge-Operation)
+* [**Border**](https://github.com/geosolutions-it/jai-ext/wiki/New-JAI-Border-Operation)
+* [**ChangeMatrix**](https://github.com/geosolutions-it/jai-ext/wiki/New-ChangeMatrix-Operation)
+* [**Warp**](https://github.com/geosolutions-it/jai-ext/wiki/New-JAI-Warp-Operation)
 
 
 The new version of the _Scale_ and _Affine_ operation supports the ROI and No Data with the help of the 3 new interpolators used:
