@@ -1,27 +1,24 @@
-The concurrent-tile-cache project is in the "nicola" branch. The project consists of various files:
+The concurrent-tile-cache project contains a new implementation of the JAI TileCache class in order to achieve a better concurrency. The project consists of various files:
 
 * **ConcurrentTileCache.java** which contains a new java TileCache implementation using the features of Google Guava Cache. (See this link about [google guava cache](https://code.google.com/p/guava-libraries/wiki/CachesExplained))
 * **CachedTileImpl.java** which contains a different implementation(from Sun default implementation) of the java interface CachedTile, used by the above cache.
-* **ConcurrentLinkedCache.java** which contains a different TileCache implementations using the features of the [ConcurrentLinkedHashMap](https://code.google.com/p/concurrentlinkedhashmap/)
 * **ConcurrentCacheTest.java** which executes 10 consecutive test using both the default (Sun implementation) or the new cache. At the end of the test,the throughput is shown for every test.
-* **ConcurrentCache.java** which contains a TileCache implementation similar to the **ConcurrentLinkedCache.java** but using the ConcurrentHashMap.
-* **ConcurrentNonBlockingCache.java** which contains a TileCache implementation similar to the **ConcurrentLinkedCache.java** but using the NonBlockingHashMap.
+* **ConcurrentTileCacheMultiMap.java** which contains a TileCache implementation similar to the **ConcurrentTileCache.java** but using two maps instead of a single one.
 * **CacheCoberturaTest.java** is a simple JUnit test-file that recall the **ConcurrentCacheTest**.testwriteImageAndWatchFlag(...) method. It is used for checking the code coverage 
+* **ConcurrentMultiMapTest** is another test class for the **ConcurrentTileCacheMultiMap.java** class.
 
 In ConcurrentTileCache.java the cache is splitted in segments whose number could be defined by the user.
 WIth this improvement multiple writing thread can access to the cache in the same time without any thread-safety issue because the cache is locked only per-segment and not globally. Of course if the thread number exceeds the segment number, some writers must wait the other for acquiring the lock. From the readers side there is no need for locking, so multiple readers can simultaneously access the cache. This cache is created using the "CacheBuilder" class present in the guava package. The maximum memory capacity is set at the creation time but can change during the process, in such case the cache is flushed and rebuilt. The "memory control" method is not supported because the guava cache uses an inner eviction method based on the tile size. When the maximum capacity is reached, the LSU tiles are evicted from the cache until the memory usage becames lower than the above threshold. For the same reasons even the "comparator" set and get operations are not supported. If diagnostics is enabled, all the cache statistics are easily available with the "CacheStats" class provided by guava and the cache observer are notified when a tile is accessed.       
 
 The CachedTileImpl.java is used by the ConcurrentTileCache for storing or retrieving the tile data information and updating the tile status for the observers. The tile key is calculated from the tile indices and from the reference.   
 
-ConcurrentLinkedCache.java is well described in the wiki-page: [**ConcurrentLinkedCache**](https://github.com/geosolutions-it/jai-ext/wiki/ConcurrentLinkedCache-implementation)
-
-ConcurrentCache.java and ConcurrentNonBlockingCache.java are similar to the above TileCache implementations because all the operations are calculated in the same manner. The main difference is that there is no more a builder that creates the map with various settings but only a simple call to the map constructor with a default size(no memory capacity, threshold and concurrency level are set). Another difference is the lack of the memory usage control. This choice has been made for testing a cache behaviour without direct or indirect memory-control. The differences between ConcurrentCache.java and ConcurrentNonBlockingCache.java is only in the map used.   
+ConcurrentTileCacheMultiMap.java is similar to the ConcurrentTileCache but also uses an internal MultiMap for storing the keys of the tiles for each image in a separate Collection in order to improve the TileCache scalability when accessing all the tiles associated to an image.
 
 CacheCoberturaTest permits to test only a single type of TileCache defined by the cacheUsed value.
 
 For testing the  various caches you should set this parameters(or use the default):
 
-* **cacheUsed**: an Integer that permits to choose which cache you want to use. 0 means that SunTileCache is used. 1 means that ConcurrentTileCache is used. 2 means that ConcurrentLinkedCache is used, 3 means that ConcurrentCache is used, 4 means that ConcurrentNonBlockingCache is used.  Default value is 2.
+* **cacheUsed**: an Integer that permits to choose which cache you want to use. 0 means that SunTileCache is used. 1 means that ConcurrentTileCache is used.
 *  **concurrencyLevel**: if you are using the ConcurrentXXXCache you have to set the concurrency level of the cache. This parameter change the internal partition of the cache. It must be > 0. Default value is 4.
 *  **memoryCacheCapacity**: this parameter set the cache maximum memory capacity. It must be > 0. Default value is 128 Mb.
 *  **multipleOp**: this boolean allows to have multiple tiles requests on the image per thread. Default value is false. _For now, it slows the test so should not be set to true. _ 
@@ -49,4 +46,3 @@ This test doesn't use the medialib native acceleration library for elaborating t
 
 Test results and graph: 
 * [ConcurrentTileCache Vs SunTileCache](https://docs.google.com/spreadsheet/ccc?key=0AvH-B1p4qGi6dGtwLXB3d0hTd0xoMkJSMWhSV05SeHc#gid=15)
-* [ConcurrentLinkedCache Vs SunTileCache](https://docs.google.com/spreadsheet/ccc?key=0AvH-B1p4qGi6dEh4UXRRWG5ackJ4RlRiQ0hoc1lUVWc#gid=1)
