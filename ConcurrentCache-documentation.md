@@ -46,3 +46,8 @@ This test doesn't use the medialib native acceleration library for elaborating t
 
 Test results and graph: 
 * [ConcurrentTileCache Vs SunTileCache](https://docs.google.com/spreadsheet/ccc?key=0AvH-B1p4qGi6dGtwLXB3d0hTd0xoMkJSMWhSV05SeHc#gid=15)
+
+ConcurrentMultiMapTest is a simple class which ensures that the ConcurrentTileCacheMultiMap class behaves correctly as cache. 
+
+For comparing the performances between the SunTileCache and the ConcurrentTileCacheMultiMap class, we have done various stress tests on GeoServer. For each test we measured the throughput with JMeter software tool. The results of the tests can be seen in the document below:
+https://docs.google.com/spreadsheets/d/1Pj9BTlvtBB12ygO8A6nBlY8EWorDmjw_S8NFzMa5NzA/edit?usp=sharing
