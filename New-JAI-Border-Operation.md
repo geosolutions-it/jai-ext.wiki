@@ -1,18 +1,25 @@
-The "Border" operation adds the borders to an input image. The user can define the Padding for each image border. There are 4 possible way for filling the borders:
+The "Border" operation adds the borders to an input image. The user can define the Padding for each image border. 
 
-* filling with a constant value
-* filling by copying the edge of the image repeatedly
-* filling by reflecting the image values
-* filling by wrapping the image; this means that the image border is equal to the value of the opposite side of the image.
+WORKFLOW:
+
+*creation of various JUnit test-file for evaluating the Border Operation. 
+*development of a new BorderOpImage class to test with the previous test-file, the related Descriptor and RenderedImageFactory.
 
 The classes that composes this module are:
 * **BorderOpImage.java** : this class executes the _Border_ operation defined by the user.
 * **BorderDescriptor.java** : this class defines the parameters of the _Border_operation and returns a new instance of the **BorderOpImage** class.
 * **BorderRIF.java** : this class is a RenderedImageFactory associated with the _Border_ operation.
 
+There are 4 possible way for filling the borders:
+
+* filling with a constant value
+* filling by copying the edge of the image repeatedly
+* filling by reflecting the image values
+* filling by wrapping the image; this means that the image border is equal to the value of the opposite side of the image.
+
 The BorderOpImage class takes in input the padding dimensions on all the 4 image sides and an instance of the BorderExtender class. This object fills the image borders by calling its _extend()_ method on each border tile. If No Data are present, then an optional No Data Range can be used for checking if each value is a No Data and then substituting it with the _destinationNoData_ value defined by the user. The No Data control is executed both on the image tiles and on the image borders. 
 
-The BorderDescriptor class defines the operation parameters and functionalities. Also it provides an utility method for calculating the Border operation. This method calls the RenderedImageFactory associated with the BorderOperation (BorderRIF).
+The BorderDescriptor class defines the operation parameters and features. Also it provides an utility method for calculating the Border operation. This method calls the RenderedImageFactory associated with the BorderOperation (BorderRIF).
 
 The BorderRIF class takes in input the parameters packed into a ParameterBlock object, unpacks them and then 
 returns a new instance of the BorderOpImage with the defined parameters.
