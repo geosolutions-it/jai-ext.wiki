@@ -1,18 +1,18 @@
-In this page is described the implementation of new Statistical operations similar to those of JAI. The main difference between the 2 operation groups consists of a different organization: while the old JAI operations are all subclasses of the JAI **StatisticsOpImage** class, the new operations differ for the **Statistics** object used, but the image operator is often the same. 
+In this page is described the implementation of new Statistical operations similar to those of JAI. The main difference between the 2 groups of operations consists of a different organization: while the JAI operations are all subclasses of the JAI **StatisticsOpImage** class, the new operations are executed by the same image operator, but they uses different **Statistics** object used, but the image operator is often the same. 
 
-The JAITools statistical operators could be used instead of creating a new module but they were not used for some reasons:
+WORKFLOW:
+* creation of the **Statistics** objects used for calculating some image statistics like mean, sum, variance.
+* creation of the **StatisticsOpImage**, descriptor and RenderedImageFactory classes for using **Statistics** objects on the image data.
+* development of some tests on the previously described classes.
+
+The JAITools statistical operators could also be used instead of creating a new module but they were not used for some reasons:
 * the NoData handling is different. While in the Jai-Ext project, NoData are checked inside a single Range of NoData, in the JaiTools project NoData are checked inside a list of Ranges, with a different performance overhead.
 * the Range classes used for the NoData are not the same; Jai-Ext Range class has better performances than that of JaiTools Range.
 * the Jai-Ext Range class is used by all the modules inside the project and then, for compatibility, it has been maintained even in this module.
 * inside the JaiTools statistical operations there is no support for multithreading. 
 
 
-The workflow of this module can be described by the following steps:
-* creation of the **Statistics** objects used for calculating some image statistics like mean, sum, variance.
-* creation of the **StatisticsOpImage**, descriptor and RenderedImageFactory classes for using **Statistics** objects on the image data.
-* development of some tests on the previously described classes.
-
-Inside this module, these classes are used:
+The module _jt-stats_ contains the following classes:
 * **StatisticsOpImage.java** : this class is used for computing the provided statistics on every image tile.
 * **StatisticsDescriptor.java** : this class provide a description of the previous operation and indicates which parameters should be passed.
 * **StatisticsRIF.java** : this class is a RenderedImageFactory called by the JAI.create() method.
