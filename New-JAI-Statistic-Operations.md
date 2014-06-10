@@ -17,7 +17,7 @@ The module _jt-stats_ contains the following classes:
 * **StatisticsDescriptor.java** : this class provide a description of the previous operation and indicates which parameters should be passed.
 * **StatisticsRIF.java** : this class is a RenderedImageFactory called by the JAI.create() method.
 * **SimpleStatsOpImage.java** : this subclass of the **StatisticsOpImage.java** class is used for calculating statistics that do not need to store the pixel data in an array. 
-* **ComplexStatsOpImage.java** : this subclass of the **StatisticsOpImage.java** class is used for calculating statistics that store the pixel data.
+* **ComplexStatsOpImage.java** : this subclass of the **StatisticsOpImage.java** class is used for calculating statistics that store the pixel data in an array.
 * **Statistics.java** : this abstract class defines the methods for calculating the statistics.
 * **StatsFactory.java** : factory class for creating various Statistics object.
 * **MeanSum.java** : subclass of the **Statistics.java** class for finding the sum or the mean of the image pixels.
@@ -44,15 +44,15 @@ The **StatisticsOpImage** class is an extension of the JAI **OpImage** class and
 * Mode
 * Median
 
-The computation is different between the two subclass of the **StatisticsOpImage** class. In the **SimpleStatsOpImage** class it is performed by storing the statistics for every tile and then accumulating them into a global container by calling the **accumulateStats()** method. For every tile is created a temporary statistic container which updates the statistics for every pixel with the **addSampleNaN()** or **addSampleNoNaN()** method (the first should be used for Double or Float data). When the operation on the tile is finished, the stored statistics are added to the global container. This operation is wrapped with the "synchronized" keyword for maintaining the class thread-safe. In the **ComplexStatsOpImage** class the calculation is performed by creating a global container which stores the pixel values. These values are added by calling the *addSampleNaN()** or **addSampleNoNaN()** methods that perform the selected operation in a thread-safe way. When all the image pixels are stored, then the selected statistics are calculated on the stored values.  
+The computation is different between the two subclass of the **StatisticsOpImage** class. In the **SimpleStatsOpImage** class it is performed by storing the statistics for every tile and then accumulating them into a global container by calling the **accumulateStats()** method. For every tile is created a temporary statistic container which updates the statistics for every pixel with the **addSampleNaN()** or **addSampleNoNaN()** method (the first should be used for Double or Float data). When the operation on the tile is finished, the stored statistics are added to the global container. This operation is wrapped with the "synchronized" keyword for maintaining the class thread-safe. In the **ComplexStatsOpImage** class the calculation is performed by creating a global container which stores the pixel values. These values are added by calling the *addSample** method that performs the selected operation in a thread-safe way. When all the image pixels are stored, then the selected statistics are calculated on the stored values.  
 
-These feature have been created for taking advantage of the multithreading inside JAI; with these improvements the statistical calculations can be made in parallel giving the final result in minor time than that of a single-threaded statistical calculation.  The optional presence of NoData Range or ROI object is taken into account by avoiding the statistics update if the selected pixel is outside the ROI or is a No Data.  The result of the computation is returned with the **getProperty()** method. The types of computations to perform are defined by setting in input an array of **StatsType**( _enum_ class inside the **Statistics** class). It is important to remember that the user cannot execute simple statistics with complex ones, because the multithreading is handled in two different ways. Also the user must select on which band the computations should be done by passing in input an array of band index.
+These feature have been created for taking advantage of the multithreading inside JAI; with these improvements the statistical calculations can be made in parallel giving the final result in minor time than that of a single-threaded statistical calculation. The optional presence of NoData Range or ROI object is taken into account by avoiding the statistics update if the selected pixel is outside the ROI or is a No Data.  The result of the computation is returned with the **getProperty()** method. The types of computations to perform are defined by setting in input an array of **StatsType**( _enum_ class inside the **Statistics** class). It is important to remember that the user cannot execute simple statistics with complex ones, because the multithreading is handled in two different ways. Also the user must select on which band the computations should be done by passing in input an array of band index.
 
 The **StatisticsDescriptor** is used for describing the functionalities and the input parameters of the **StatisticsOpImage**. The static method _create()_ returns a new instance of the **SimpleStatsOpImage** or the **ComplexStatsOpImage** by calling the **JAI.create()** method. This last operation calls the RenderedImageFactory associated with the selected operation, in this case **StatisticsRIF**. 
 
 The **StatsFactory** class is used for creating all the subclasses of the **Statistics** abstract class. The easiest way to create a new statistic object consists of calling the **createXXXObject()**, where the XXXX stands for the type of statistic to calculate; otherwise it can be created by indicating the index of the selected statistic as indicated by the **StatsType**. For the complex statistics additional parameter must be set. 
 
-All the subclasses of the **Statistics** class must implement the _addSampleNaN()_ and _addSampleNoNaN(_) methods for updating the statistics, the _accumulateStats()_ method for aggregating the results from different tiles(only for simple statistics), the clearStatistic() method for clearing the temporary results of computation, the getResult() method which returns the result of the selected statistic.
+All the subclasses of the **Statistics** class must implement the _addSample()_ method for updating the statistics, the _accumulateStats()_ method for aggregating the results from different tiles(only for simple statistics), the clearStatistic() method for clearing the temporary results of computation, the getResult() method which returns the result of the selected statistic.
 
 
 A simple code for better understanding the statistical operations, for example Mean:
@@ -74,7 +74,7 @@ for(int t = 0; t<numTiles;t++){
     for(int y = 0; y<srcHeight;y++){
         for(int x = 0; x<srcWidth;x++){
             if(insideROI && validData){
-               statObj.addSamplesNoNaN(s[x][y],validData);            
+               statObj.addSample(s[x][y],validData);            
             }
         }
     }
@@ -92,7 +92,7 @@ for(int t = 0; t<numTiles;t++){
         for(int x = 0; x<srcWidth;x++){
             if(insideROI && validData){
                // Thread-safe operation
-               globalStatObj.addSamplesNoNaN(s[x][y],validData);            
+               globalStatObj.addSample(s[x][y],validData);            
             }
         }
     }
@@ -108,6 +108,6 @@ Some tests are present for checking if the operation are correctly performed:
 
 The first test compares the statistic results returned from all the subclasses of the **Statistics** object. The comparison is made by pre-calculating the statistics and then assuring that those values are equal (with a fixed tolerance) to the **Statistics** objects results. Also this test evaluates if the other methods like **accumulateStats()** or **clearStatistics()** do their work. 
 
-The second class is used for testing the **StatisticsOpImage** subclasses operations. In this class all the statistics of an image are calculated by calling the getProperty() method. These statistics are calculated in various modalities with and without No Data, with and without ROI and, if ROI is used, with and without ROI RasterAccessor. 
+The second class is used for testing the **StatisticsOpImage** subclasses operations. In this class all the statistics of an image are calculated by calling the getProperty() method. These statistics are calculated in various contexts: with and without No Data, with and without ROI and, if ROI is used, with and without ROI RasterAccessor. 
 
 The third class estimates the mean calculation time of the **StatisticsDescriptor** (only for Mean, Extrema and Histogram operations) and the JAI **MeanDescriptor**, **ExtremaDescriptor** and **HistogramDescriptor**. This test is executed by repeatedly calling the **getProperty()** method for every cycle and saving the calculation time. At the end of every cycle the JAI TileCache is flushed so that all the image tiles must be recalculated. The average, maximum and minimum computation time are not saved for all the iterations, because the first N iterations are not considered due to the Java HotSpot compilation. The number of the iterations to consider and not can be set by passing respectively these 2 Integer parameters to the JVM: **JAI.Ext.BenchmarkCycles** and **JAI.Ext.NotBenchmarkCycles**. For selecting which of the 2 descriptors must be tested, the **JAI.Ext.OldDescriptor** JVM parameter must be set to true or false(true for the old descriptor and false for the new one); the JVM parameter **JAI.Ext.TestSelector** can be from 0 to 5 and indicates the image data types; the statistic to perform must be indicated with the **JAI.Ext.Statistic** parameter. If the native acceleration should be used, then the **JAI.Ext.Acceleration** parameter must be set to true. Finally, if the user wants to add the NoData or ROI control, the **JAI.Ext.RangeUsed** and the **JAI.Ext.ROIUsed** parameters must be respectively set to true. The computation times are print to the screen at the end of the process.
