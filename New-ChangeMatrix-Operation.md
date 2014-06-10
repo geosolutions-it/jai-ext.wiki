@@ -2,7 +2,11 @@ The **ChangeMatrix** operation is a new operation that takes in input two images
 
 It is important to note that the source and reference images _must have_ the same data type, the same dimensions, and _must contain_ only integral data.
 
-The classes that composes this module are:
+WORKFLOW:
+* creation of the descriptor and the RenderedImageFactory associated to the ChangeMatrix operation;
+* testing of all the classes.
+
+The classes composing this module are:
 * **ChangeMatrix** : this class is the place where the information about the class variations are stored.
 * **ChangeMatrixOpImage** : this class executes the "ChangeMatrix" operation.
 * **ChangeMatrixDescriptor** : this class defines the parameters for the "ChangeMatrix" operation.
