@@ -5,7 +5,8 @@ WORKFLOW:
 * creation of new interpolators of type Nearest-Neighbor, Bilinear and Bicubic supporting ROI and no data values. These interpolators can be used for every operatio, not only the scale. 
 * creation of various JUnit test-file for checking all the functionality of this operation. These test-files try all the interpolation type for an image and then check if the operation has been done in the correct way.
 * development of a new JAI ScaleOpImage class to test with the previous test-file, the related Descriptor and RenderedImageFactory. These classes substitute the old JAI scale classes
-The classese used by the new scale operations are:
+
+The classes used by the new scale operations are:
 
 * **ScaleOpImage.java** : this class is similar to the old ScaleOpImage.java class but has in addiction two other methods called preComputePositionsInt() and preComputePositionsFloat(), used for mapping the destination image into the source image point grid.
 * **ScaleDescriptor.java** : this class describes the parameters used by the ScaleOpImage. Also it gives the possibility to validate the input parameters and to extends the ROI data with the same scale parameters used on the image (with the getProperty() method).
