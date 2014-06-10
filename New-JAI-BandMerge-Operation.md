@@ -1,19 +1,26 @@
-The "BandMerge" operation consist of taking multiple images, each one with one or more bands, and merging them  into a single multibanded image, with the total band number equal to the sum of the number of all the images bands. The differences between this version of the BandMerge operation and the JAI one are:
+The **BandMerge** operation consist of taking multiple images, each one with one or more bands, and merging them  into a single multibanded image, with the total band number equal to the sum of the number of all the images bands. 
+
+WORKFLOW:
+* creation of the **BandMergeOpImage.java** class and associated descriptor and RenderedImageFactory.
+* testing of the BandMerge related classes.
+* creation of a new version of the BandMerge operation with optional AffineTransformations for backward mapping each destination image pixel in the source image space.
+
+The differences between this version of the BandMerge operation and the JAI one are:
 * the possibility to set an array of input images directly to the descriptor.
-* the possibility to handle No Data values.
+* the possibility to handle No Data values and ROI.
+* the ability to merge multiple raster which are not aligned by using a list of affine transformations, each of them related to an image.
 
 The classes that compose this module are:
 * **BandMergeOpImage.java** : this class executes the _BandMerge_ operation.
-* **BandMergeDescriptor.java** : this class defines the parameters and the functionalities of the _BandMerge_ operation.
+* **BandMergeDescriptor.java** : this class defines the parameters and the features of the _BandMerge_ operation.
 * **BandMergeCRIF.java** : this class is a RenderedImageFactory for the _BandMerge_ operation.
 * **ExtendedBandMergeOpImage.java** : this class executes the _BandMerge_ operation with also an additional backward mapping from the destination image to each source image.
 
-The BandMergeOpImage class takes in input an array of images and merges them into a single image. The operation is executed tile by tile. For each of them, each tile pixel is taken from the source image and saved in the destination image band. If No Data are present, then the No Data pixels are not saved, but they are substituted by the user-defined value _destinationNoData_. 
+The BandMergeOpImage class takes in input an array of images and merges them into a single image. The operation is executed tile by tile. For each of them, every pixel is taken from the source image and saved in a destination image band. If No Data are present, then the No Data pixels are not saved, but they are substituted by the user-defined value _destinationNoData_. If a pixel is outside the ROI, then No Data will be returned. 
 
-The BandMergeDescriptor defines the functionalities and the input parameters of the _BandMerge_ operation. Also it provides a _create()_ method which merges an image array. This method takes and groups the input parameters inside a parameterBlock object and passes them to the JAI.create() method. With this last operation the RenderedImageFactory associated with the _BandMerge_ operation, BandMergeCRIF, is called and returns a new instance of the BandMergeOpImage. 
+The BandMergeDescriptor defines the functionality and the input parameters of the _BandMerge_ operation. Also it provides a _create()_ method which returns the final image. This method takes and groups the input parameters inside a parameterBlock object and passes them to the JAI.create() method. With this last operation the RenderedImageFactory associated with the _BandMerge_ operation, BandMergeCRIF, is called for creating a new instance of the BandMergeOpImage. 
 
 The ExtendedBandMergeOpImage class behaves similarly as the BandMergeOpImage class but it also map each destination pixel into the source bounds and searches if it is correctly mapped.   
-
 
 A simple pseudo-code for understanding the BandMerge operation:
 
@@ -21,6 +28,7 @@ A simple pseudo-code for understanding the BandMerge operation:
 // s[x][y][s] = pixel value of the source.
 // d[x][y][dBand] = pixel value of the destination.
 // validData = boolean indicating that the value is not a No Data.
+// insideROI = boolean indicating that the pixel is inside the ROI.
 // destinationNoData = value indicating destination No Data.
 // sources = array of the input images.
 // numSources = number of the source bands.
@@ -33,7 +41,7 @@ for(int sourceId = 0, int dBand = 0; sourceId<numSources;sourceId++){
     for(int b = 0; b < numBands; b++, dBand++){
         for(int y = 0; y<srcHeight;y++){
             for(int x = 0; x<srcWidth;x++){
-                if(validData){
+                if(validData && insideROI){
                     d[x][y][dBand]=s[x][y][b];
                 }else{
                     d[x][y][dBand]=destinationNoData;
@@ -49,6 +57,7 @@ For the **Extended** version
 // s[x][y][s] = pixel value of the source.
 // d[x][y][dBand] = pixel value of the destination.
 // validData = boolean indicating that the value is not a No Data.
+// insideROI = boolean indicating that the pixel is inside the ROI.
 // destinationNoData = value indicating destination No Data.
 // sources = array of the input images.
 // numSources = number of the source bands.
@@ -65,7 +74,7 @@ for(int sourceId = 0, int dBand = 0; sourceId<numSources;sourceId++){
                 //Mapping
                 double[] srcPoint = mapping(x,y);
                 if(srcPoint.insideSource()){
-                    if(validData){
+                    if(validData && insideROI){
                         d[x][y][dBand]=s[x][y][b];
                     }else{
                         d[x][y][dBand]=destinationNoData;
