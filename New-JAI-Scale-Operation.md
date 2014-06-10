@@ -1,12 +1,11 @@
-This JAI scale implementation supports ROI and no data values in the source image. 
+This implementation of the JAI Scale operation supports ROI and No Data values in the source image. 
 
 WORKFLOW:
 
-* creation of new interpolators of type Nearest-Neighbor, Bilinear and Bicubic supporting ROI and no data values. These interpolators can be used for every operation. 
-* creation of various JUnit test-file for checking all the functionality of the JAI scale operation modified. These test-files try all the interpolation type for an image and then check if the operation has been done in the correct way.
-* development of a new JAI ScaleOpImage class to test with the previous test-file, the related Descriptor and RenderedImageFactory. These classes substitute the old JAI scale classes.
-
-The class used by the new scale operations are:
+* creation of new interpolators of type Nearest-Neighbor, Bilinear and Bicubic supporting ROI and no data values. These interpolators can be used for every operatio, not only the scale. 
+* creation of various JUnit test-file for checking all the functionality of this operation. These test-files try all the interpolation type for an image and then check if the operation has been done in the correct way.
+* development of a new JAI ScaleOpImage class to test with the previous test-file, the related Descriptor and RenderedImageFactory. These classes substitute the old JAI scale classes
+The classese used by the new scale operations are:
 
 * **ScaleOpImage.java** : this class is similar to the old ScaleOpImage.java class but has in addiction two other methods called preComputePositionsInt() and preComputePositionsFloat(), used for mapping the destination image into the source image point grid.
 * **ScaleDescriptor.java** : this class describes the parameters used by the ScaleOpImage. Also it gives the possibility to validate the input parameters and to extends the ROI data with the same scale parameters used on the image (with the getProperty() method).
@@ -60,10 +59,10 @@ The tests that checks the classes described above are these:
 * **CoverageClassTest.java**
 * **ComparisonTest.java**
 
-The first 3 tests perform the scale operation with the 3 different kind of interpolation on 3 band images of all types, with and without ROI, with and without No Data. The 4th class performs a scale operation with all of the interpolation type on a RGB real image with ROI but without No Data. The 5th test class is used for testing the functionality of the already described TranslateIntOpImage class and CopyOpImage class called by ScaleCRIF and that of the ScaleDescriptor **getProperty()** method. These 5 classes are extension of the class **TestScale.java** (which is in turn an extension of  the abstract class **TestBase.java** ), in which are defined the test methods and image creations methods that are called by the related subclasses. For the first 4 test classes it is possible to set various parameters for seeing the output result of the affine operation:
+The first 3 tests perform the scale operation with the 3 different kind of interpolation on 3 band images of all types, with and without ROI, with and without No Data. The 4th class performs a scale operation with all of the interpolation type on a RGB real image with ROI but without No Data. The 5th test class is used for testing the functionality of the already described TranslateIntOpImage class and CopyOpImage class called by ScaleCRIF and that of the ScaleDescriptor **getProperty()** method. These 5 classes are extension of the class **TestScale.java** (which is in turn an extension of  the abstract class **TestBase.java** in the _jt-utilities_ module), in which are defined the test methods and image creations methods that are called by the related subclasses. For the first 4 test classes it is possible to set various parameters for seeing the output result of the affine operation:
 
 * **JAI.Ext.Interactive** boolean parameter, must be set to true for printing the output image to the screen.
-* **JAI.Ext:ImageFill** boolean parameter, must be set to true if the source image must be filled with values different from 0.
+* **JAI.Ext.ImageFill** boolean parameter, must be set to true if the source image must be filled with values different from 0.
 * **JAI.Ext.InverseScale** integral parameter, if set to 0 the image dimensions are increased, if set to 1 decreased.
 * **JAI.Ext.TestSelector** integral parameter, for the first 3 classes it indicates which test to see(from 0 to 4), for the 4th class it indicates the type of interpolation used (from 0 to 2).
 
