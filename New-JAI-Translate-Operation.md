@@ -1,4 +1,4 @@
-This version of the JAI Translate Operation is very similar to the old version. The main difference is that, instead of the older, this new version does not permit to make  fractional translations but only integral ones.
+This version of the JAI Translate Operation is very similar to the old version. The main difference is that the new version does not permit to make fractional translations but only integral ones.
 
 The classes used by the Translate Operation are:
 
