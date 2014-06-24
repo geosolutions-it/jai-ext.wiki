@@ -42,6 +42,7 @@ In the following documentation it is possible to find the description of the var
 # Build it yourself
 Here can be found some informations for using JAI-EXT.
 
-* Quick installation 
+* Download the code from GitHub
+* Run ```mvn clean install```
 
 
