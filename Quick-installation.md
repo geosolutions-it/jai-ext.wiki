@@ -1,1 +1,1 @@
-JAI-EXT Maven artifacts can be found at the following link inside the [GeoSolutions Maven repository](http://maven.geo-solutions.it/it/geosolutions/jaiext/).
+JAI-EXT Maven artifacts can be found at the following [link](http://maven.geo-solutions.it/it/geosolutions/jaiext/) inside the GeoSolutions Maven repository.
