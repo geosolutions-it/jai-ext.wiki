@@ -13,7 +13,7 @@ JAI-EXT is an open-source project which aims to extend the [JAI](http://en.wikip
 In the following documentation it is possible to find the description of the various operations inside the project. Also we have developed a new version of the JAI TileCache which supports a better concurrency by using internally a Guava Cache. 
   
 * [**ConcurrentCache**](https://github.com/geosolutions-it/jai-ext/wiki/ConcurrentCache-documentation)
-* [**JAI Operations**](https://github.com/geosolutions-it/jai-ext/wiki/JAI-Operation-HomePage)
+* [**Operations**](https://github.com/geosolutions-it/jai-ext/wiki/Operation-HomePage)
 
 
 # License
