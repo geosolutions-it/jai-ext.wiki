@@ -13,7 +13,7 @@ For using the JAI-EXT artifacts directly into another project the user must foll
   </repositories>
 ```
 
-* Add then add the Jai-Ext dependency required to the **pom.xml**. For example for the mosaic operation:
+* Add then add the Jai-Ext dependency required to the **pom.xml**. For example for the *mosaic* operation:
 ```xml
 <dependencies>
      <dependency>
