@@ -17,8 +17,8 @@ For using the JAI-EXT artifacts directly into another project the user must foll
 ```xml
 <dependencies>
      <dependency>
-        <groupId>it.geosolutions.jai-ext</groupId>
-       <artifactId>jai-ext</artifactId>
+        <groupId>it.geosolutions.jaiext</groupId>
+       <artifactId>jaiext</artifactId>
        <version>${project.version}</version>
      </dependency>
 </dependencies>
