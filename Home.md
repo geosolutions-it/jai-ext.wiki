@@ -38,7 +38,7 @@ In the following documentation it is possible to find the description of the var
 * [**ConcurrentCache**](https://github.com/geosolutions-it/jai-ext/wiki/ConcurrentCache-documentation)
 * [**Operations**](https://github.com/geosolutions-it/jai-ext/wiki/Operation-HomePage)
 
-# Buildi it yourself
+# Build it yourself
 Here can be found some informations for using JAI-EXT.
 
 * Quick installation 
