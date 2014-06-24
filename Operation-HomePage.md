@@ -17,7 +17,7 @@ Currently the new JAI operations are:
 * [**Border**](https://github.com/geosolutions-it/jai-ext/wiki/Border-Operation)
 * [**Warp**](https://github.com/geosolutions-it/jai-ext/wiki/Warp-Operation)
 
-
+## Useful classes
 The new version of the _Scale_ and _Affine_ operation supports 3 new interpolators:
 
 * **InterpolatorNearest.java** for Nearest-Neighbor interpolation.
