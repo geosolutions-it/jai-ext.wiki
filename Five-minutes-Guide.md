@@ -13,12 +13,12 @@ For using the JAI-EXT artifacts directly into another project the user must foll
   </repositories>
 ```
 
-* Add the Jai-Ext dependency to the **pom.xml**:
+* Add then add the Jai-Ext dependency required to the **pom.xml**. For example for the mosaic operation:
 ```xml
 <dependencies>
      <dependency>
-        <groupId>it.geosolutions.jaiext</groupId>
-       <artifactId>jaiext</artifactId>
+        <groupId>it.geosolutions.jaiext.mosaic</groupId>
+       <artifactId>jt-mosaic</artifactId>
        <version>${project.version}</version>
      </dependency>
 </dependencies>
