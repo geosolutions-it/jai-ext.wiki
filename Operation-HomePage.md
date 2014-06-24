@@ -18,7 +18,7 @@ Currently the new JAI operations are:
 * [**Warp**](https://github.com/geosolutions-it/jai-ext/wiki/Warp-Operation)
 
 ## Useful classes
-The new version of the _Scale_, _Affine_ and _Warp_ operation supports 3 new interpolators:
+The new versions of the _Scale_, _Affine_ and _Warp_ operation supports 3 new interpolators:
 
 * **InterpolatorNearest.java** for Nearest-Neighbor interpolation.
 * **InterpolatorBilinear.java** for Bilinear interpolation.
