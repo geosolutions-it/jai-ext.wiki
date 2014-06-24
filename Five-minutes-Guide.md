@@ -85,6 +85,15 @@ The final image is not already calculated; this happens because the JAI API retu
 // For calculating all the tiles
 Raster[] data = rescaled.getTiles();
 // For calculating a single tile
+// x = tile X coordinate;
+// y = tile Y coordinate;
 Raster tile = rescaled.getTile(x, y);
 ```
-These methods will process the image tiles and return them inside a Raster object.
+These methods will process the image tiles and return them inside a _Raster_ object, which can be directly accessed with the _getSample()_ and _getPixel()_ methods.
+```
+// x = pixel X coordinate;
+// y = pixel Y coordinate;
+// b = band index;
+int singleSample = tile.getSample(x,y,b);
+int[] singlePixel = tile.getPixel(x,y, new int[0]);
+```
