@@ -1,4 +1,4 @@
-Welcome to the JAI-EXT wiki!
+### Welcome to the JAI-EXT wiki!
 
 # Introduction
 
