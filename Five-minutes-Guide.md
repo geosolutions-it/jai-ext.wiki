@@ -54,7 +54,7 @@ byte value= 0;
 boolean minIncluded = true;
 boolean maxIncluded = true;
 ```
-// A Range object is created with the associated factory.
+A Range object is created with the associated factory.
 ```
 Range nodata = RangeFactory.create(value, minIncluded, value, maxIncluded);
 ```
