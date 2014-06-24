@@ -42,7 +42,7 @@ In the following documentation it is possible to find the description of the var
 # Build it yourself
 Here can be found some informations for using JAI-EXT.
 
-* Download the code from GitHub
+* Download the code from GitHub: ```git clone https://github.com/geosolutions-it/jai-ext.git```
 * Run ```mvn clean install```
 
 
