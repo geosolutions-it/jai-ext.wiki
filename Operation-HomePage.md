@@ -14,7 +14,6 @@ Currently the new JAI operations are:
 * [**Null**](https://github.com/geosolutions-it/jai-ext/wiki/Null-Operation)
 * [**BandMerge**](https://github.com/geosolutions-it/jai-ext/wiki/BandMerge-Operation)
 * [**Border**](https://github.com/geosolutions-it/jai-ext/wiki/Border-Operation)
-* [**ChangeMatrix**](https://github.com/geosolutions-it/jai-ext/wiki/ChangeMatrix-Operation)
 * [**Warp**](https://github.com/geosolutions-it/jai-ext/wiki/Warp-Operation)
 
 
