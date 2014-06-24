@@ -1,4 +1,5 @@
-In this page will be listed all the JAI Operations modified for supporting no data values.
+# Operations
+In this page will be listed all the Operations modified for supporting no data values.
 
 Currently the new JAI operations are:
 
@@ -27,5 +28,5 @@ All of them are extension of the abstract class **Interpolation.java** and imple
 
 All the operations which handle No Data use the subclasses of the abstract class **Range.java**. This class and its subclasses are located inside the _jt-utilities_ module of the project. The 6 subclasses are used for supporting the 6 possible JAI data types (Byte, Unsigned Short, Short, Integer, Float, Double). All of these classes can be both normal and degenerated ranges. For the Double and Float data types it is possible to indicate if the NaN values should be considered inside or outside the range(for the No Data control, they must be considered inside it). All the Range subclasses can be instantiated from the **RangeFactory.java** class by indicating the Range bounds and if they are included, for Double and Float data the NaN control must be added.   
 
-
+# Road Map
 The current state of the project can be seen at this link: [**JAI-EXT WorkFlow**](https://docs.google.com/spreadsheet/ccc?key=0AvH-B1p4qGi6dFRQVTFDWlEycmtPMms3N1MxV2pTSkE#gid=0)
