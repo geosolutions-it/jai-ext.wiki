@@ -16,4 +16,4 @@ JAI-EXT is an open-source project which aims to extend the [JAI](http://en.wikip
 # Documentation
 
 # License
-The JAI-EXT project is licensed with the [Apache License 2.0](http://www.apache.org/licenses/LICENSE-2.0.html)
+The JAI-EXT project is licensed with the [Apache License 2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
