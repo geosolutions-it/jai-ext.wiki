@@ -25,9 +25,7 @@ For using the JAI-EXT artifacts directly into another project the user must foll
 ```
 
 * Build your project
-* Examples of use of the operation. 
-
-The rescale operation 
+* Example of use of the operation. 
 
 ```
 // Image to elaborate
