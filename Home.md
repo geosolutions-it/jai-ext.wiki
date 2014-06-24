@@ -40,7 +40,8 @@ In the following documentation it is possible to find the description of the var
 * [**Operations**](https://github.com/geosolutions-it/jai-ext/wiki/Operation-HomePage)
 
 # Build it yourself
-* Download the code from GitHub: ```git clone https://github.com/geosolutions-it/jai-ext.git```
-* Run ```mvn clean install```
+* Download the code from GitHub: ```git clone https://github.com/geosolutions-it/jai-ext.git```;
+* Go into the *jai-ext* folder;
+* Run ```mvn clean install```.
 
 
