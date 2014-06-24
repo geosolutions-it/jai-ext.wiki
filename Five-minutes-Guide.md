@@ -59,12 +59,12 @@ A Range object is created with the associated factory.
 Range nodata = RangeFactory.create(value, minIncluded, value, maxIncluded);
 ```
 
-If possible, the user can choose if the ROI check is made with the help of a RasterAccessor or in the  default way. The RasterAccessor in some cases is more precise but requires to use more memory. In our case we will use the default
+If possible, the user can choose if the ROI check is made with the help of a RasterAccessor or in the  default way. The RasterAccessor in some cases is more precise but requires to use more memory. In our case we will use the default behaviour.
 ```
 boolean useRoiAccessor = false;
 ```
 
-Definition of a value to set when the source image pixel is a nodata.
+Definition of a value to set when a source image pixel is a nodata and then it is not calculated.
 ```
 double destNoData = 0.0d;
 ```
@@ -74,14 +74,17 @@ RenderingHints used for setting other optional parameters to use by the Rescale 
 RenderingHints hints = null;
 ```
 
-Note that the final image is an implementation of the RenderedImage interface with other additional methods.
+Note that the final image is a _RenderedOp_, an implementation of the _RenderedImage_ interface with other additional methods.
 ```
 RenderedOp rescaled = RescaleDescriptor.create(source, scales, offsets, roi,
                 noDataRange, useRoiAccessor, destNoData, hints);
 ```
 
-The final image is not already calculated; this happens because the JAI API returns the tiles to be rendered only when they are requested and not before, with a functionality similar to the _lazy initialization_. For forcing the computation of the final image tiles the user can call the following method:
+The final image is not already calculated; this happens because the JAI API returns the tiles to be rendered only when they are requested and not before, with a functionality similar to the _lazy initialization_. For forcing the computation of the image tiles the user can call the following methods:
 ```
+// For calculating all the tiles
 Raster[] data = rescaled.getTiles();
+// For calculating a single tile
+Raster tile = rescaled.getTile(x, y);
 ```
-This method will process all the image tiles and then store them inside an array of Raster object.
+These methods will process the image tiles and return them inside a Raster object.
