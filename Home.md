@@ -14,7 +14,8 @@ Current release is [**1.0-M062014**](http://demo.geo-solutions.it/share/github/j
 
 # Getting Started
 
-Th
+At the following link the user can find a guide for using a JAI-EXT operation and a brief description of the most important objects used: 
+
 * [**Fifteen minutes guide**](https://github.com/geosolutions-it/jai-ext/wiki/Fifteen-minutes-Guide)
 
 # Getting Support
