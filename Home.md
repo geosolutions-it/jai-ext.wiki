@@ -10,7 +10,7 @@ The JAI-EXT project is licensed under the [Apache License 2.0](http://www.apache
 
 # Getting Started
 
-* [Five minutes guide](https://github.com/geosolutions-it/jai-ext/wiki/Five-minutes-Guide)
+* [**Five minutes guide**](https://github.com/geosolutions-it/jai-ext/wiki/Five-minutes-Guide)
 
 # Getting Support
 ## Mailing List
@@ -42,7 +42,7 @@ Also we have developed a new version of the JAI TileCache which supports a bette
 * [**Operations**](https://github.com/geosolutions-it/jai-ext/wiki/Operation-HomePage)
 
 ## Release procedure
-* [Release Documentation](https://github.com/geosolutions-it/jai-ext/wiki/Release-Documentation)
+* [**Release Documentation**](https://github.com/geosolutions-it/jai-ext/wiki/Release-Documentation)
 
 # Build it yourself
 * Download the code from GitHub: ```git clone https://github.com/geosolutions-it/jai-ext.git```;
