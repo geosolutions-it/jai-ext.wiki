@@ -5,12 +5,12 @@ JAI-EXT is an open-source project which aims to extend the [JAI](http://en.wikip
 * improving the performances of the existing operations; 
 * developing new operations.
 
-# License
-The JAI-EXT project is licensed under the [Apache License 2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
-
 # Releases
 
 Current release is [**1.0-M062014**](http://demo.geo-solutions.it/share/github/jai-ext/releases/1.0.X/1.0-M062014/). More informations about the releases can be found [here](https://github.com/geosolutions-it/jai-ext/wiki/Releases).
+
+# License
+The JAI-EXT project is licensed under the [Apache License 2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
 
 # Getting Started
 
