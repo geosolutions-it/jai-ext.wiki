@@ -1,4 +1,3 @@
-
 # Release Procedure
 
 ## Preliminary steps
@@ -10,7 +9,7 @@ Make sure to prepare proper subfolders needed by the next release steps.
 
 Note that we define _SNAPSHOT_VERSION_ as the current version of the **Jai-Ext** project and _NEW_VERSION_ as the version of the new release.
 
-1. Go to the [GeoSolutions Jenkins page](http://geoserver.geo-solutions.it/jenkins/)
+1. Go to the [**GeoSolutions Jenkins page**](http://geoserver.geo-solutions.it/jenkins/)
 2. Search for the project **JAI-Ext-release**
 3. Click the _Configure_ button
 4. Edit the Git commit messagges _Renamed pom version NEW_VERSION_, _Tagging NEW_VERSION release_, _Back to snapshot version_. This will avoid to have equal commit names.
