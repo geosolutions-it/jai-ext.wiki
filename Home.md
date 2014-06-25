@@ -41,6 +41,9 @@ Also we have developed a new version of the JAI TileCache which supports a bette
 * [**ConcurrentCache**](https://github.com/geosolutions-it/jai-ext/wiki/ConcurrentCache-documentation)
 * [**Operations**](https://github.com/geosolutions-it/jai-ext/wiki/Operation-HomePage)
 
+## Release procedure
+* [Release Documentation]
+
 # Build it yourself
 * Download the code from GitHub: ```git clone https://github.com/geosolutions-it/jai-ext.git```;
 * Go into the *jai-ext* folder;
