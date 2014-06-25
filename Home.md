@@ -30,7 +30,9 @@ We welcome contributions in any form:
 * pull requests for documentation
 * funding for any combination of the above
 
+# Releases
 
+Current release is [1.0-M062014](http://demo.geo-solutions.it/share/github/jai-ext/releases/1.0.X/1.0-M062014/). More informations about the releases can be found [here].
 
 # More Documentation
 In the following documentation it is possible to find the description of the various operations inside the project. 
@@ -43,5 +45,4 @@ Also we have developed a new version of the JAI TileCache which supports a bette
 * Download the code from GitHub: ```git clone https://github.com/geosolutions-it/jai-ext.git```;
 * Go into the *jai-ext* folder;
 * Run ```mvn clean install```.
-
 
