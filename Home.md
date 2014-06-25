@@ -44,7 +44,7 @@ Also we have developed a new version of the JAI TileCache which supports a bette
 * [**Operations**](https://github.com/geosolutions-it/jai-ext/wiki/Operation-HomePage)
 
 ## Release procedure
-In the following page are described the steps to do for creating a new release of the JAI-EXT project. Note that it requires to have the access credential in order to access the release build server.
+In the following page are described the steps to do for creating a new release of the JAI-EXT project. Note that the procedure requires to have the access credential to the release servers.
 * [**Release Documentation**](https://github.com/geosolutions-it/jai-ext/wiki/Release-Documentation)
 
 # Build it yourself
