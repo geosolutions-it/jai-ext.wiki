@@ -32,7 +32,7 @@ We welcome contributions in any form:
 
 # Releases
 
-Current release is [1.0-M062014](http://demo.geo-solutions.it/share/github/jai-ext/releases/1.0.X/1.0-M062014/). More informations about the releases can be found [here](https://github.com/geosolutions-it/jai-ext/wiki/Releases).
+Current release is [**1.0-M062014**](http://demo.geo-solutions.it/share/github/jai-ext/releases/1.0.X/1.0-M062014/). More informations about the releases can be found [here](https://github.com/geosolutions-it/jai-ext/wiki/Releases).
 
 # More Documentation
 In the following documentation it is possible to find the description of the various operations inside the project. 
