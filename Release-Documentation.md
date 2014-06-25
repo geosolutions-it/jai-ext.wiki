@@ -1,0 +1,18 @@
+
+# Release Procedure
+
+## Preliminary steps
+Make sure to prepare proper subfolders needed by the next release steps.
+* Go to _demo.geo-solutions.it_ and login as root via SSH. 
+* Create the folder /home/www/share/github/jai-ext/releases/1.0.X/XXX where _XXX_ is the new version name.
+
+## Release steps
+
+Note that we define _SNAPSHOT_VERSION_ as the current version of the **Jai-Ext** project and _NEW_VERSION_ as the version of the new release.
+
+1. Go to the [GeoSolutions Jenkins page](http://geoserver.geo-solutions.it/jenkins/)
+2. Search for the project **JAI-Ext-release**
+3. Click the _Configure_ button
+4. Edit the Git commit messagges _Renamed pom version NEW_VERSION_, _Tagging NEW_VERSION release_, _Back to snapshot version_. This will avoid to have equal commit names.
+5. Edit the ```find . -name "*.xml" -exec sed -i 's/NEW_VERSION/SNAPSHOT_VERSION/g' {} \;``` and ```find . -name "*.xml" -exec sed -i 's/SNAPSHOT_VERSION/NEW_VERSION/g' {} \;``` commands in order to rename each input file version to the new version and then come back to the snapshot version.
+6. Schedule a new build.
