@@ -42,10 +42,9 @@ Also we have developed a new version of the JAI TileCache which supports a bette
 * [**Operations**](https://github.com/geosolutions-it/jai-ext/wiki/Operation-HomePage)
 
 ## Release procedure
-* [Release Documentation]
+* [Release Documentation](https://github.com/geosolutions-it/jai-ext/wiki/Release-Documentation)
 
 # Build it yourself
 * Download the code from GitHub: ```git clone https://github.com/geosolutions-it/jai-ext.git```;
 * Go into the *jai-ext* folder;
 * Run ```mvn clean install```.
-
