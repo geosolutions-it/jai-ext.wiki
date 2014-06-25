@@ -3,7 +3,7 @@
 ## Preliminary steps
 Make sure to prepare proper subfolders needed by the next release steps.
 * Go to _demo.geo-solutions.it_ and login as _root_ via **SSH**. 
-* Create the folder /home/www/share/github/jai-ext/releases/1.0.X/XXX where _XXX_ is the new version name.
+* Create the folder _/home/www/share/github/jai-ext/releases/1.0.X/XXX_ where _XXX_ is the new version name.
 
 ## Release steps
 
