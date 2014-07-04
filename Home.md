@@ -38,7 +38,7 @@ In the following documentation it is possible to find the description of the var
 Also we have developed a new version of the JAI TileCache which supports a better concurrency by using internally the Cache provided by the [Guava](https://code.google.com/p/guava-libraries) library. 
   
 * [**ConcurrentCache**](https://github.com/geosolutions-it/jai-ext/wiki/ConcurrentCache-documentation)
-* [**Operations**](https://github.com/geosolutions-it/jai-ext/wiki/Operation-HomePage)
+* [**Operations**](https://github.com/geosolutions-it/jai-ext/wiki/Operations-HomePage)
 
 ## Release procedure
 In the following page are described the steps to do for creating a new release of the JAI-EXT project. Note that the procedure requires to have the access credential to the release servers.
