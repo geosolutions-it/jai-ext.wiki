@@ -1,0 +1,1 @@
+This page describes the issues associated to the use of the JAI-EXT Interpolation classes instead of the JAI ones.
