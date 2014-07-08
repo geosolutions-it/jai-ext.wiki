@@ -51,7 +51,7 @@ In the following page are described the steps to do for creating a new release o
 
 # R & D
 Here are described the most relevant issues found during the development. Other issues can be found at the following [page](https://github.com/geosolutions-it/jai-ext/issues?state=open).
-* [Interpolation](https://github.com/geosolutions-it/jai-ext/wiki/Interpolation-Issue)
+* [**Interpolation**](https://github.com/geosolutions-it/jai-ext/wiki/Interpolation-Issue)
 
 # License
 The JAI-EXT project is licensed under the [Apache License 2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
