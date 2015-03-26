@@ -7,7 +7,7 @@ JAI-EXT is an open-source project which aims to extend the [JAI](http://en.wikip
 
 # Releases
 
-Current release is [**1.0-M062014**](http://demo.geo-solutions.it/share/github/jai-ext/releases/1.0.X/1.0-M062014/). More informations about the releases can be found [here](https://github.com/geosolutions-it/jai-ext/wiki/Releases).
+Current release is [**1.0.0**](http://demo.geo-solutions.it/share/github/jai-ext/releases/1.0.X/1.0.0/). More informations about the releases can be found [here](https://github.com/geosolutions-it/jai-ext/wiki/Releases).
 
 # Getting Started
 
