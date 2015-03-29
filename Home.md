@@ -1,16 +1,13 @@
 # Introduction
-
 JAI-EXT is an open-source project which aims to replace in the long term the [JAI](http://en.wikipedia.org/wiki/Java_Advanced_Imaging) project. JAI is provides a set of high level objects for the image processing. One feature of the JAI API is the ability to process the images in a multithreaded environment; this functionality can be reached by calculating each image tile separately. JAI-EXT improves this API in three different ways:
 * adding more features to the existing operations, like the support for nodata;
 * improving the performances of the existing operations; 
 * developing new operations.
 
 # Releases
-
 Current release is [**1.0.0**](http://demo.geo-solutions.it/share/github/jai-ext/releases/1.0.X/1.0.0/). More informations about the releases can be found [here](https://github.com/geosolutions-it/jai-ext/wiki/Releases).
 
 # Getting Started
-
 Here the user can find a guide for executing a JAI-EXT operation and a brief description of the most important parameters to use: 
 
 * [**Fifteen minutes guide**](https://github.com/geosolutions-it/jai-ext/wiki/Fifteen-minutes-Guide)
