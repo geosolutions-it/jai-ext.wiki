@@ -3,7 +3,7 @@ Avoid un-necessary overhead
 
 Some operations end up being called with a ROI and a NoData range that are completely useless:
 * The ROI is full (equivalent to no ROI)
-* The NoData does not intersect the valid range of values for the current Raster (e.g., nodata is less than 0, with a bytebuffer of type unsugined)
+* The NoData does not intersect the valid range of values for the current Raster (e.g., nodata is less than 0, with a bytebuffer of type unsigned)
 
 We should be able to recognize these situations, and avoid nodata/ROI processing in these cases
 
