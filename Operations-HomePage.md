@@ -17,6 +17,9 @@ Currently the new JAI operations are:
 * [**Border**](https://github.com/geosolutions-it/jai-ext/wiki/Border-Operation)
 * [**Warp**](https://github.com/geosolutions-it/jai-ext/wiki/Warp-Operation)
 
+## Operations Registry
+By default, JAI-EXT machinery is initialized to register these new JAI-EXT operations to replace the standard JAI ones. However, is it possible to [re]initialize it by invoking the `JAIExt.initJAIEXT(boolean useJaiExtOps, boolean forceReInit)` method to decide whether to use JaiExtOps as well as forcing a re-initialization of the registry. 
+
 ## Useful classes
 The new versions of the _Scale_, _Affine_ and _Warp_ operation supports 3 new interpolators:
 
