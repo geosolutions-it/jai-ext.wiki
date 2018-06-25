@@ -306,29 +306,18 @@ Functions
 
 ### Processing area functions
 
-=============== ================================================ Name
-Returns =============== ================================================
-`height()` Height of the processing area (world units)
-
-`width()` Width of the processing area (world units)
-
-`xmin()` Minimum X ordinate of the processing area (world units)
-
-`ymin()` Minimum Y ordinate of the processing area (world units)
-
-`xmax()` Maximum X ordinate of the processing area (world units)
-
-`ymax()` Maximum Y ordinate of the processing area (world units)
-
-`x()` X ordinate of the current processing position (world units)
-
-`y()` Y ordinate of the current processing position (world units)
-
-`xres()` Pixel width (world units)
-
-`yres()` Pixel height (world units)
-
-=============== ================================================
+| Name       | Returns                                                |
+|------------|--------------------------------------------------------|
+|`height()`  | Height of the processing area (world units)
+|`width()`   | Width of the processing area (world units)
+|`xmin()`    | Minimum X ordinate of the processing area (world units)|
+|`ymin()`    | Minimum Y ordinate of the processing area (world units)
+|`xmax()`    | Maximum X ordinate of the processing area (world units)
+|`ymax()`    | Maximum Y ordinate of the processing area (world units)
+|`x()`       | X ordinate of the current processing position (world units)
+|`y()`       | Y ordinate of the current processing position (world units)
+|`xres()`    | Pixel width (world units)
+|`yres()`    | Pixel height (world units)
 
 Special blocks
 --------------
