@@ -68,7 +68,7 @@ Variable names must begin with a letter, optionally followed by any
 combination of letters, digits, underscores and dots. Letters can be
 upper or lower case. Variable names are case-sensitive.
 
-See also [reserved words](#Reserved-words)
+See also [reserved words](#reserved-words)
 
 ### Scope
 
@@ -488,26 +488,26 @@ Reserved words
 The following are reserved words in Jiffle and may not be used as
 variable names:
 
-> -   boolean^a^
-> -   break
-> -   breakif
-> -   con
-> -   double^a^
-> -   else
-> -   false
-> -   float^a^
-> -   foreach
-> -   if
-> -   images
-> -   in
-> -   init
-> -   int^a^
-> -   null
-> -   options
-> -   read
-> -   true
-> -   until
-> -   while
-> -   write
-
-^a^ reserved for future use
+ -   boolean*
+ -   break
+ -   breakif
+ -   con
+ -   double*
+ -   else
+ -   false
+ -   float*
+ -   foreach
+ -   if
+ -   images
+ -   in
+ -   init
+ -   int*
+ -   null
+ -   options
+ -   read
+ -   true
+ -   until
+ -   while
+ -   write
+ 
+*: reserved for future use
