@@ -11,7 +11,7 @@ Current release is [**1.0.11**](http://demo.geo-solutions.it/share/github/jai-ex
 Here the user can find a guide for executing a JAI-EXT operation and a brief description of the most important parameters to use: 
 
 * [**Fifteen minutes guide**](https://github.com/geosolutions-it/jai-ext/wiki/Fifteen-minutes-Guide)
-* [**Map algebra with Jiffle**](../Jiffle)
+* [**Map algebra with Jiffle**](Jiffle)
 
 # Getting Support
 ## Mailing List
