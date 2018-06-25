@@ -17,7 +17,7 @@ It produces a set of concentric sinusoidal waves which emanate from the
 image center or, more poetically: *ripples on the sunlit surface of a
 still pond...*
 
-<ref here>
+[[ripples-image.png|Riples]]
 
 Here is the Java code to plot the function. It uses a JAI iterator to set pixel values. We'll omit the import statements and just concentrate on the method itself (full code [available in the repository](https://github.com/geosolutions-it/jai-ext/blob/master/jt-jiffle/jt-jiffle-docs/src/main/java/it/geosolutions/jaiext/jiffle/docs/Ripples.java)):
 
