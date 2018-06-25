@@ -4,3 +4,4 @@ Jiffle was originally developed by Michael Bedwards, and was chosen as the JAI-E
 * [Introduction to the language](Jiffle---introduction)
 * [Jiffle language summary](Jiffle---language-summary)
 * [Jiffle runtime](Jiffle-runtime)
+* [Jiffle coordinate transformations](Jiffle-coordinate-transformations)
