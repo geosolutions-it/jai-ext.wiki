@@ -68,7 +68,7 @@ Variable names must begin with a letter, optionally followed by any
 combination of letters, digits, underscores and dots. Letters can be
 upper or lower case. Variable names are case-sensitive.
 
-See also [reserved words](Reserved-words)
+See also [reserved words](#Reserved-words)
 
 ### Scope
 
