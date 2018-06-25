@@ -288,38 +288,21 @@ Functions
 
 ### Statistical functions
 
-================ ==================== =====================
-========================= Name Description Arguments Returns
-================ ==================== =====================
-========================= `max(x, y)` Maximum double values maximum of x
-and y
 
-`max(ar)` Maximum array maximum of array values
+| Name       | Description     | Arguments      | Returns                                                |
+|------------|-----------------|----------------|--------------------------------------------------------|
+| `max(x, y)`| Maximum         | double values  | maximum of x and y |
+| `max(ar)`  | Maximum         | array          | maximum of array values |
+| `mean(ar)` | Mean            | array          | mean of array values |
+| `min(x, y)`| Minimum         | double values  | minimum of x and y |
+| `min(ar)`  | Minimum         | array          | minimum of array values |
+| `median(ar)`| Median         | array          | median of array values |
+| `mode(ar)` | Mode            | array          | mode of array values |
+| `range(ar)`| Range           | array          |range of array values |
+| `sdev(ar)` | Standard deviation | array       |sample standard deviation of array values |
+| `sum(ar)` | Sum              | array |sum of array values |
+| `variance(ar)` | Variance | array | sample variance of array values|
 
-`mean(ar)` Mean array mean of array values
-
-`min(x, y)` Minimum double values minimum of x and y
-
-`min(ar)` Minimum array minimum of array values
-
-`median(ar)` Median array median of array values
-
-`mode(ar)` Mode array mode of array values
-
-`range(ar)` Range array range of array values
-
-`sdev(ar)` Standard deviation array sample standard deviation
-
-:   of array values
-
-`sum(ar)` Sum array sum of array values
-
-`variance(ar)` Variance array sample variance of array
-
-:   values
-
-================ ==================== =====================
-=========================
 
 ### Processing area functions
 
