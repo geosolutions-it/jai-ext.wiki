@@ -278,26 +278,13 @@ Functions
 
 ### Logical functions
 
-=================== ==================== =====================
-===================== Name Description Arguments Returns
-=================== ==================== =====================
-===================== `con(x)` Conditional double value 1 if x is
-non-zero; 0 otherwise
+| Name       | Description     | Arguments      | Returns                                                |
+|------------|-----------------|----------------|--------------------------------------------------------|
+|`con(x)`    | Conditional   | double value     | 1 if x is non-zero; 0 otherwise |
+| `con(x, a)`| Conditional   | double values    | a if x is non-zero; 0 otherwise |
+| `con(x, a, b)` | Conditional | double values  |  a if x is non-zero; b otherwise|
+|`con(x, a, b, c)` | Conditional | double values|a if x is positive; b if x is zero; c if x is negative |
 
-`con(x, a)` Conditional double values a if x is non-zero;
-
-:   0 otherwise
-
-`con(x, a, b)` Conditional double values a if x is non-zero;
-
-:   b otherwise
-
-`con(x, a, b, c)` Conditional double values a if x is positive;
-
-:   b if x is zero; c if x is negative
-
-=================== ==================== =====================
-=====================
 
 ### Statistical functions
 
