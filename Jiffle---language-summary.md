@@ -159,17 +159,13 @@ or performing iterative calculations.
 Probably most of the times when you need to use a loop in a Jiffle
 script it will be a foreach loop. The general form is:
 
-> foreach (*var* in *elements*) *target*
+ `` foreach (*var* in *elements*) *target* ``
 
 where:
-
-:   *var* is a scalar variable that will be set to each value of
-    *elements* in turn;
-
-    *elements* is an array or sequence (see below);
-
-    *target* is a single statement or a block of code delimited by
-    curly brackets.
+  
+  * **var** is a scalar variable that will be set to each value of *elements* in turn;
+  * **elements** is an array or sequence (see below);
+  * **target** is a single statement or a block of code delimited by curly brackets.
 
 This example iterates through a 3x3 pixel neighbourhood and counts the
 number of values that are greater than a threshold value. It uses
