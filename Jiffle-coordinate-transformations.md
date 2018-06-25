@@ -45,9 +45,7 @@ We no longer need the variables *xc* and *yc* because the proportional X and Y d
 
 How Jiffle relates image and world coordinates
 ----------------------------------------------
-
-.. figure:: coordsystem.png
-   :align: right
+[[coordsystem.png|Coordinate systems]]
 
 When a Jiffle script is executed, any calls to coordinate functions such as *x()* (which returns the X ordinate of the current processing position) or *width()* (which returns the width of the processing area) return values in *world units*. When reading a value from a source image, or writing a value to a destination image, Jiffle converts the position from *world coordinates* to a pixel lcoation using the **CoordinateTransform** associated with the image.
 
