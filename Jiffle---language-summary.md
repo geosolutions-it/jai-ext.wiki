@@ -91,35 +91,35 @@ Operators
 
 ### Arithmetic operators
 
-  Symbol   Description
-  -------- ---------------------------
-  \^       Raise to power
-  \*       Multiply
-  /        Divide
-  %        Modulo (remainder)
-  +        Add
-  -        Subtract
-  =        Assignment
-  +=       Additive assignment
-  -=       Subtractive assignment
-  \*=      Multiplicative assignment
-  /=       Divisive assignment
-  %=       Modulo assignment
+| Symbol | Description                |
+|--------|----------------------------|
+| ^      | Raise to power|
+| *      | Multiply |
+| /      | Divide |
+| %      | Modulo (remainder) |
+|  +     | Add |
+|  -     | Subtract |
+|  =     | Assignment |
+|  +=    | Additive assignment |
+|  -=    | Subtractive assignment |
+|  \*=   | Multiplicative assignment |
+|  /=    | Divisive assignment |
+|  %=    | Modulo assignment |
 
 ### Logical operators
 
-  Symbol   Description
-  -------- --------------------------
-  &&       logical AND
-  ||       logical OR
-  \^|      logical XOR
-  ==       equality test
-  !=       inequality test
-  &gt;     greater than
-  &gt;=    greater than or equal to
-  &lt;=    less than
-  &lt;     less than or equal to
-  !        logical complement
+| Symbol |  Description                |
+|--------|-----------------------------|
+|  &&    |   logical AND |
+|  \|\|  |   logical OR |
+|  \^\|  |   logical XOR |
+|  ==    |   equality test |
+|  !=    |   inequality test |
+|  &gt;  |   greater than |
+|  &gt;= |   greater than or equal to |
+|  &lt;= |   less than |
+|  &lt;  |   less than or equal to |
+|  !     |   logical complement |
 
 ### Ternary expression
 
@@ -128,7 +128,7 @@ Example:
     // set foo to 1 if bar > 10; otherwise 0
     foo = bar > 10 ? 1 : 0;
 
-See also logical-functions
+See also [logical functions](#logical-functions)
 
 Control flow
 ------------
