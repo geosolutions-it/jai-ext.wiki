@@ -252,38 +252,29 @@ Functions
 
 ### General numeric functions
 
-  Name            Description            Arguments                 Returns                  Notes
-  --------------- ---------------------- ------------------------- ------------------------ --------------------------------
-  `abs(x)`        Absolute value         double value              absolute value of x      
-  `acos(x)`       Arc-cosine             value in range \[-1,1\]   angle in radians         
-  `asin(x)`       Arc-sine               value in range \[-1,1\]   angle in radians         
-  `atan(x)`       Arc-tangent            value in range \[-1,1\]   angle in radians         
-  `cos(x)`        Cosine                 angle in radians          cosine \[-1, 1\]         
-  `degToRad(x)`   Degrees to radians     angle in radians          angle in degrees         
-  `exp(x)`        Exponential            double value              e to the power x         
-  `floor(x)`      Floor                  double value              integer part of x        
-                                                                   as a double              
-  `isinf(x)`      Is infinite            double value              1 if x is positive       
-                                                                   or negative infinity;    
-                                                                   0 otherwise              
-  `isnan(x)`      Is NaN                 double value              1 if x is equal to       
-                                                                   Java's Double.NaN;       
-                                                                   0 otherwise              
-  `isnull(x)`     Is null                double value              1 if x is null;          Equivalent to isnan(x)
-                                                                   0 otherwise              
-  `log(x)`        Natural logarithm      positive value            logarithm to base e      
-  `log(x, b)`     General logarithm      x: positive value;        logarithm to base b      
-                                         b: base                                            
-  `radToDeg(x)`   Radians to degrees     angle in radians          angle in degrees         
-  `rand(x)`       Pseudo-random number   double value              value in range \[0, x)   Volatile function
-  `randInt(x)`    Pseudo-random number   double value              integer part of value    Equivalent to `floor(rand(x))`
-                                                                   in range \[0, x)         
-  `round(x)`      Round                  double value              rounded value            
-  `round(x, n)`   Round to multiple of   x: double value;          value rounded to         E.g. `round(44.5, 10)`
-                  n                      n: whole number           nearest multiple of n    returns 40
-  `sin(x)`        Sine                   angle in radians          sine \[-1, 1\]           
-  `sqrt(x)`       Square-root            non-negative value        square-root of x         
-  `tan(x)`        Tangent                angle in radians          double value             
+| Name          | Description          | Arguments               | Returns                | Notes              |
+|---------------|----------------------|-------------------------|------------------------|--------------------|
+|  `abs(x)`     | Absolute value       | double value            | absolute value of x    ||  
+|  `acos(x)`    | Arc-cosine           | value in range \[-1,1\] | angle in radians       ||    
+|  `asin(x)`    | Arc-sine             | value in range \[-1,1\] | angle in radians       ||    
+|  `atan(x)`    | Arc-tangent          | value in range \[-1,1\] | angle in radians       ||    
+|  `cos(x)`     | Cosine               | angle in radians        | cosine \[-1, 1\]       ||    
+|  `degToRad(x)`| Degrees to radians   | angle in radians        | angle in degrees       ||    
+|  `exp(x)`     | Exponential          | double value            | e to the power x       ||    
+|  `floor(x)`   | Floor                | double value            | integer part of x      ||             
+|  `isinf(x)`   | Is infinite          | double value            | 1 if x is positive or negative infinity; 0 otherwise ||               
+|  `isnan(x)`   | Is NaN               | double value            | 1 if x is equal to Java's Double.NaN; 0 otherwise||                
+|  `isnull(x)`  | Is null              | double value            | 1 if x is null; 0 otherwise| Equivalent to isnan(x)|                                                                  
+|  `log(x)`     | Natural logarithm    | positive value          | logarithm to base e      
+|  `log(x, b)`  | General logarithm    | x: positive value; b: base | logarithm to base b ||
+|  `radToDeg(x)`| Radians to degrees   | angle in radians        | angle in degrees ||        
+|  `rand(x)`    | Pseudo-random number | double value            | value in range \[0, x) | Volatile function
+|  `randInt(x)` | Pseudo-random number | double value            | integer part of value in range \[0, x)  |  Equivalent to `floor(rand(x))`
+|  `round(x)`   | Round                | double value            | rounded value ||            
+|  `round(x, n)`| Round to multiple of n | x: double value; n: whole number | value rounded to nearest multiple of n |   E.g. `round(44.5, 10)`returns 40 |
+|  `sin(x)`     | Sine                 | angle in radians        | sine \[-1, 1\]  ||         
+|  `sqrt(x)`    | Square-root          | non-negative value      | square-root of x ||       
+|  `tan(x)`     | Tangent              | angle in radians        | double value ||            
 
 ### Logical functions
 
