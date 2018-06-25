@@ -52,8 +52,8 @@ public RenderedImage buildAndRunScript(File scriptFile, RenderedImage inputImage
 }
 ```
 
-JiffleOpImage
--------------
+JAI integration with JiffleOpImage
+----------------------------------
 
 The Jiffle OpImage allows the integration of Jiffle scripts in JAI processing chains.
 
