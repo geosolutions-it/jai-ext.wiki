@@ -3,10 +3,10 @@ The Jiffle run-time system
 
 Once you know how to *write* a Jiffle script, the next thing you'll want to do is *run* it. Jiffle provides a number of ways to do that. All of them involve these basic steps:
 
-#. Compile your script into a run-time object.
-#. Provide the run-time object with source and destination images (and possibly coordinate information)
-#. Execute the object.
-#. Retrieve the results (images and/or summary values).
+  - Compile your script into a run-time object.
+  - Provide the run-time object with source and destination images (and possibly coordinate information)
+  - Execute the object.
+  - Retrieve the results (images and/or summary values).
 
 Although you write your script in the Jiffle language, you run it from within Java (or possibly another JVM language such as Groovy).
 
