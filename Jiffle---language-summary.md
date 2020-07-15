@@ -428,8 +428,17 @@ When specifying both band and pixel position, the band comes first:
     // Get the value for band 1 at offset dx=-1, dy=3
     value = srcimage[ 1 ][ -1, 3 ]
 
-Reserved words
---------------
+## Specifying output bands
+
+Starting with jai-ext 1.1.17 Jiffle can generate multi-band output images, the output band cab be specified in the same way as with the source images, e.g.:
+
+    dest[0] = src[0]
+    dest[1] = src[1]
+    dest[2] = src[1] - src[0]
+
+If all the output band references are static numbers, Jiffle will automatically determine how many bands are necessary and act accordingly. This is important only for usage of the indirect runtime and the JAI operation, in direct runtimes instead the output image must be provided, so it just needs to have enough bands to accommodate the script expectations.
+
+##  Reserved words
 
 The following are reserved words in Jiffle and may not be used as
 variable names:
