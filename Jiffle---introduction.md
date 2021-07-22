@@ -116,7 +116,6 @@ constraints imposed by the nature of the Jiffle run-time system.
      (Java DataBuffer.TYPE\_DOUBLE). Jiffle does all calculations using
      double values, regardless of the type(s) of source
      images involved.
- -   Destination images can only have a single band.
  -   Jiffle run-time objects iterate through source and destination
      images by X-ordinate (column), then Y-ordinate (row). Algorithms
      that require a different iteration order, such as the
