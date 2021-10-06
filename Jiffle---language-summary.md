@@ -438,6 +438,17 @@ Starting with jai-ext 1.1.17 Jiffle can generate multi-band output images, the o
 
 If all the output band references are static numbers, Jiffle will automatically determine how many bands are necessary and act accordingly. This is important only for usage of the indirect runtime and the JAI operation, in direct runtimes instead the output image must be provided, so it just needs to have enough bands to accommodate the script expectations.
 
+### Image properties
+
+Starting with JAI-EXT 1.1.21 a new syntax has been introduced to pick properties from the image,
+rather than just reading the current pixel value.
+
+    imageName->property
+
+Currently the available properties are:
+
+* ``bands``: returns the number of bands of the selected source image. E.g. ``src->bands``.
+
 ##  Reserved words
 
 The following are reserved words in Jiffle and may not be used as
